@@ -660,11 +660,11 @@ footer {
           <button type="button" class="btn" style="padding:4px 9px; font-size:0.75rem;" onclick="regenerateNoise()"><i class="fa-solid fa-dice"></i> Yangi shovqin</button>
         </div>
 
-        <label class="dropzone">
+        <label class="dropzone" id="dropzoneArea">
           <i class="fa-solid fa-cloud-arrow-up"></i>
           <strong>O'z faylingizni yuklang</strong>
           <span>WAV, MP3, OGG, CSV yoki TXT</span>
-          <input type="file" id="signalFileInput" accept=".csv,.txt,.wav,.mp3,.ogg,.m4a,audio/*,text/csv,text/plain">
+          <input type="file" id="signalFileInput" accept=".csv,.txt,.wav,.mp3,.ogg,.m4a,.webm,.aac,.flac,audio/*,text/csv,text/plain">
         </label>
 
         <div id="uploadedBanner" class="status-banner">
@@ -672,7 +672,7 @@ footer {
           <button type="button" class="btn" style="padding:3px 8px; font-size:0.74rem;" onclick="clearUploadedSignal()">Tozalash</button>
         </div>
 
-        <div class="preset-row">
+        <div class="preset-row" id="presetGroup">
           <button type="button" class="btn btn-active" onclick="loadPreset(50, 'sine', 'white', 0.3, this)">50 Hz Asosiy</button>
           <button type="button" class="btn" onclick="loadPreset(10, 'sine', 'white', 0.3, this)">10 Hz (Var 1)</button>
           <button type="button" class="btn" onclick="loadPreset(25, 'sine', 'pink', 0.35, this)">25 Hz + Pink</button>
@@ -733,8 +733,8 @@ footer {
         <div class="divider"></div>
 
         <div class="preset-row" style="margin-bottom:6px;">
-          <button type="button" class="btn" onclick="playAudio('clean')"><i class="fa-solid fa-play"></i> Asl audio</button>
-          <button type="button" class="btn btn-accent" onclick="playAudio('noisy')"><i class="fa-solid fa-volume-high"></i> Shovqinli</button>
+          <button type="button" class="btn" id="btnPlayClean" onclick="playAudio('clean')"><i class="fa-solid fa-play"></i> Asl audio</button>
+          <button type="button" class="btn btn-accent" id="btnPlayNoisy" onclick="playAudio('noisy')"><i class="fa-solid fa-volume-high"></i> Shovqinli</button>
         </div>
         <p class="audio-hint" id="audioHint">Past chastotali signallar eshitilishi uchun 8× chastotada tinglanadi</p>
         <div class="preset-row" style="margin-bottom:8px;">
@@ -997,6 +997,9 @@ const state = {
   duration: 1.0,
   seed: 42,
   uploadedClean: null,
+  uploadedAudioClean: null,
+  uploadedAudioNoisy: null,
+  uploadedAudioFs: 44100,
   uploadedName: null,
   t: [],
   clean: [],
@@ -1016,7 +1019,9 @@ const state = {
   specMatrix: [],
   stats: {},
   currentCodeTab: 'main',
-  activeAudioCtx: null
+  audioCtx: null,
+  activeSource: null,
+  playingMode: null
 };
 
 function mulberry32(seed) {
@@ -1344,6 +1349,18 @@ function updateSimulation() {
   state.noise = noise;
   state.uniformNoise = uniformRaw;
   state.noisy = noisy;
+
+  if (state.uploadedAudioClean) {
+    state.uploadedAudioNoisy = buildNoisyAudioBuffer(
+      state.uploadedAudioClean,
+      noiseType,
+      noiseAmp,
+      state.seed + 777
+    );
+  } else {
+    state.uploadedAudioNoisy = null;
+  }
+
   state.fftFreqs = noisySpec.freqs;
   state.cleanSpecDb = cleanSpec.db;
   state.noisySpecDb = noisySpec.db;
@@ -1369,9 +1386,11 @@ function updateSimulation() {
   document.getElementById('metricSnr').textContent = snrDb > 90 ? '∞ dB' : snrDb.toFixed(2) + ' dB';
   document.getElementById('metricNoiseStd').textContent = noiseStats.std.toFixed(4);
   document.getElementById('metricSpeed').textContent = `${n} • ${elapsed} ms`;
-  document.getElementById('audioHint').textContent = state.uploadedClean
-    ? `Yuklangan audio asl tezlikda (${Math.round(state.fs)} Hz) tinglanadi`
-    : 'Past chastotali signallar eshitilishi uchun 8× chastotada tinglanadi';
+  document.getElementById('audioHint').textContent = state.uploadedAudioClean
+    ? `Yuklangan audio asl tezlikda (${Math.round(state.uploadedAudioFs)} Hz) tinglanadi`
+    : state.uploadedClean
+      ? `Yuklangan signal (${Math.round(state.fs)} Hz) tinglanadi`
+      : 'Past chastotali signallar eshitilishi uchun 6× chastotada tinglanadi';
 
   updateStatsTable();
   renderAllCanvases();
@@ -1709,7 +1728,9 @@ function drawSpectrogram() {
   ctx.fillRect(0, 0, w, h);
 
   const cols = state.specMatrix.length;
-  const freqLimit = Math.min(state.fs / 2, Math.max(200, parseFloat(document.getElementById('freqSlider').value) * 3.5));
+  const freqLimit = state.uploadedClean
+    ? Math.min(state.fs / 2, 6000)
+    : Math.min(state.fs / 2, Math.max(200, parseFloat(document.getElementById('freqSlider').value) * 3.5));
   let maxK = state.specFreqs.length - 1;
   while (maxK > 1 && state.specFreqs[maxK] > freqLimit) maxK--;
 
@@ -1907,7 +1928,7 @@ function populateVariants() {
 function applyVariant(val) {
   document.getElementById('variantSelect').value = val;
   document.querySelectorAll('.var-tile').forEach(c => c.classList.remove('active'));
-  document.querySelectorAll('.preset-row .btn').forEach(b => b.classList.remove('btn-active'));
+  document.querySelectorAll('#presetGroup .btn').forEach(b => b.classList.remove('btn-active'));
   if (val === 'custom') {
     document.getElementById('variantBadge').textContent = 'Asosiy';
     document.getElementById('freqSlider').value = 50;
@@ -1926,12 +1947,12 @@ function onFreqChange(val) {
   document.getElementById('variantSelect').value = 'custom';
   document.getElementById('variantBadge').textContent = `${val} Hz`;
   document.querySelectorAll('.var-tile').forEach(c => c.classList.remove('active'));
-  document.querySelectorAll('.preset-row .btn').forEach(b => b.classList.remove('btn-active'));
+  document.querySelectorAll('#presetGroup .btn').forEach(b => b.classList.remove('btn-active'));
   updateSimulation();
 }
 
 function loadPreset(freq, waveform, noiseType, noiseAmp, btn) {
-  document.querySelectorAll('.preset-row .btn').forEach(b => b.classList.remove('btn-active'));
+  document.querySelectorAll('#presetGroup .btn').forEach(b => b.classList.remove('btn-active'));
   document.querySelectorAll('.var-tile').forEach(c => c.classList.remove('active'));
   document.getElementById('variantSelect').value = 'custom';
   if (btn) btn.classList.add('btn-active');
@@ -1949,8 +1970,126 @@ function regenerateNoise() {
   updateSimulation();
 }
 
+function getMaxAbs(arr) {
+  let m = 0;
+  for (let i = 0; i < arr.length; i++) {
+    const a = Math.abs(arr[i]);
+    if (a > m) m = a;
+  }
+  return m;
+}
+
+function buildFastAudioBaseNoise(n, noiseType, rng) {
+  const out = new Float32Array(n);
+  if (noiseType === 'uniform') {
+    for (let i = 0; i < n; i++) out[i] = (rng() - 0.5) * 3.4641;
+    return out;
+  }
+  for (let i = 0; i < n; i += 2) {
+    const u1 = Math.max(rng(), 1e-12);
+    const u2 = rng();
+    const r = Math.sqrt(-2 * Math.log(u1));
+    const th = 2 * Math.PI * u2;
+    out[i] = r * Math.cos(th);
+    if (i + 1 < n) out[i + 1] = r * Math.sin(th);
+  }
+  if (noiseType === 'white') return out;
+  if (noiseType === 'impulse') {
+    for (let i = 0; i < n; i++) out[i] *= 0.15;
+    const impCount = Math.max(6, Math.floor(0.004 * n));
+    for (let k = 0; k < impCount; k++) {
+      const idx = Math.floor(rng() * n);
+      out[idx] += (rng() > 0.5 ? 1 : -1) * (2.5 + 2.0 * rng());
+    }
+    return out;
+  }
+  if (noiseType === 'pink') {
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+    let sumSq = 0;
+    for (let i = 0; i < n; i++) {
+      const w = out[i];
+      b0 = 0.99886 * b0 + w * 0.0555179;
+      b1 = 0.99332 * b1 + w * 0.0750759;
+      b2 = 0.96900 * b2 + w * 0.1538520;
+      b3 = 0.86650 * b3 + w * 0.3104856;
+      b4 = 0.55000 * b4 + w * 0.5329522;
+      b5 = -0.7616 * b5 - w * 0.0168980;
+      const p = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362;
+      b6 = w * 0.115926;
+      out[i] = p;
+      sumSq += p * p;
+    }
+    const rms = Math.sqrt(sumSq / n) || 1;
+    for (let i = 0; i < n; i++) out[i] /= rms;
+    return out;
+  }
+  let acc = 0;
+  let sumSq = 0;
+  for (let i = 0; i < n; i++) {
+    acc = 0.988 * acc + out[i];
+    out[i] = acc;
+    sumSq += acc * acc;
+  }
+  const rms = Math.sqrt(sumSq / n) || 1;
+  for (let i = 0; i < n; i++) out[i] /= rms;
+  return out;
+}
+
+function buildNoisyAudioBuffer(cleanArr, noiseType, noiseAmp, seed) {
+  const n = cleanArr.length;
+  const rng = mulberry32(seed);
+  const base = buildFastAudioBaseNoise(n, noiseType, rng);
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    out[i] = cleanArr[i] + noiseAmp * base[i];
+  }
+  return out;
+}
+
+function ensureAudioCtx() {
+  if (!state.audioCtx || state.audioCtx.state === 'closed') {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    state.audioCtx = new Ctx();
+  }
+  return state.audioCtx;
+}
+
+function updateAudioButtons() {
+  const bClean = document.getElementById('btnPlayClean');
+  const bNoisy = document.getElementById('btnPlayNoisy');
+  if (!bClean || !bNoisy) return;
+  if (state.playingMode === 'clean') {
+    bClean.innerHTML = '<i class="fa-solid fa-stop"></i> To\'xtatish';
+    bClean.classList.add('btn-active');
+  } else {
+    bClean.innerHTML = '<i class="fa-solid fa-play"></i> Asl audio';
+    bClean.classList.remove('btn-active');
+  }
+  if (state.playingMode === 'noisy') {
+    bNoisy.innerHTML = '<i class="fa-solid fa-stop"></i> To\'xtatish';
+  } else {
+    bNoisy.innerHTML = '<i class="fa-solid fa-volume-high"></i> Shovqinli';
+  }
+}
+
+function stopAudio() {
+  if (state.activeSource) {
+    try {
+      state.activeSource.onended = null;
+      state.activeSource.stop();
+      state.activeSource.disconnect();
+    } catch (_) {}
+    state.activeSource = null;
+  }
+  state.playingMode = null;
+  updateAudioButtons();
+}
+
 function clearUploadedSignal(silent) {
+  stopAudio();
   state.uploadedClean = null;
+  state.uploadedAudioClean = null;
+  state.uploadedAudioNoisy = null;
   state.uploadedName = null;
   document.getElementById('uploadedBanner').classList.remove('visible');
   document.getElementById('waveformField').style.display = 'block';
@@ -1964,9 +2103,9 @@ function clearUploadedSignal(silent) {
   }
 }
 
-document.getElementById('signalFileInput').addEventListener('change', async e => {
-  const file = e.target.files[0];
+async function processUploadedFile(file) {
   if (!file) return;
+  stopAudio();
   const ext = file.name.split('.').pop().toLowerCase();
   try {
     if (ext === 'csv' || ext === 'txt') {
@@ -1980,25 +2119,50 @@ document.getElementById('signalFileInput').addEventListener('change', async e =>
         else if (parts.length >= 2) values.push(parts[1]);
       }
       if (values.length < 16) throw new Error('Kam namuna');
-      const maxAbs = Math.max(...values.map(Math.abs)) || 1;
-      state.uploadedClean = new Float64Array(values.slice(0, 8192).map(v => v / maxAbs));
+      const maxAbs = getMaxAbs(values) || 1;
+      const limit = Math.min(values.length, 8192);
+      const norm = new Float64Array(limit);
+      for (let i = 0; i < limit; i++) norm[i] = values[i] / maxAbs;
+      state.uploadedClean = norm;
+      state.uploadedAudioClean = null;
+      state.uploadedAudioNoisy = null;
       state.fs = 1000;
     } else {
       const buf = await file.arrayBuffer();
-      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const decoded = await audioCtx.decodeAudioData(buf);
-      const ch = decoded.getChannelData(0);
-      const maxSamples = Math.min(ch.length, Math.floor(decoded.sampleRate * 2));
-      const targetLen = 2048;
-      const step = Math.max(1, Math.floor(maxSamples / targetLen));
-      const resampled = [];
-      for (let i = 0; i < maxSamples && resampled.length < targetLen; i += step) {
-        resampled.push(ch[i]);
+      const ctx = ensureAudioCtx();
+      const decoded = await ctx.decodeAudioData(buf);
+      const sr = decoded.sampleRate;
+      const totalLen = Math.min(decoded.length, Math.floor(sr * 20));
+      const mono = new Float32Array(totalLen);
+      const numCh = decoded.numberOfChannels;
+      for (let c = 0; c < numCh; c++) {
+        const chData = decoded.getChannelData(c);
+        for (let i = 0; i < totalLen; i++) mono[i] += chData[i] / numCh;
       }
-      const maxAbs = Math.max(...resampled.map(Math.abs)) || 1;
-      state.uploadedClean = new Float64Array(resampled.map(v => v / maxAbs));
-      state.fs = decoded.sampleRate / step;
-      await audioCtx.close();
+      const maxAbs = getMaxAbs(mono) || 1;
+      for (let i = 0; i < totalLen; i++) mono[i] /= maxAbs;
+
+      state.uploadedAudioClean = mono;
+      state.uploadedAudioFs = sr;
+
+      let activeStart = 0;
+      for (let i = 0; i < totalLen; i++) {
+        if (Math.abs(mono[i]) > 0.03) {
+          activeStart = i;
+          break;
+        }
+      }
+      if (totalLen - activeStart < 256) activeStart = 0;
+
+      const step = Math.max(1, Math.round(sr / 16000));
+      const maxPlotSamples = 8192;
+      const plotCount = Math.min(maxPlotSamples, Math.floor((totalLen - activeStart) / step));
+      const plotArr = new Float64Array(Math.max(16, plotCount));
+      for (let i = 0; i < plotArr.length; i++) {
+        plotArr[i] = mono[activeStart + i * step];
+      }
+      state.uploadedClean = plotArr;
+      state.fs = sr / step;
     }
     state.uploadedName = file.name;
     document.getElementById('uploadedFileName').textContent = file.name;
@@ -2008,35 +2172,114 @@ document.getElementById('signalFileInput').addEventListener('change', async e =>
     document.getElementById('variantBadge').textContent = 'Yuklangan';
     updateSimulation();
   } catch (err) {
-    alert('Faylni o\'qishda xatolik: CSV/TXT sonli ustun yoki WAV/MP3 audio fayl yuklang.');
+    alert('Faylni o\'qishda xatolik: CSV/TXT sonli ustun yoki WAV/MP3/OGG audio fayl yuklang.');
   }
+}
+
+document.getElementById('signalFileInput').addEventListener('change', async e => {
+  const file = e.target.files[0];
   e.target.value = '';
+  await processUploadedFile(file);
 });
 
-function playAudio(mode) {
-  if (state.activeAudioCtx) {
-    state.activeAudioCtx.close().catch(() => {});
-    state.activeAudioCtx = null;
+(function bindDropzone() {
+  const dz = document.getElementById('dropzoneArea');
+  if (!dz) return;
+  dz.addEventListener('dragover', e => {
+    e.preventDefault();
+    dz.style.transform = 'scale(1.01)';
+  });
+  dz.addEventListener('dragleave', () => {
+    dz.style.transform = '';
+  });
+  dz.addEventListener('drop', async e => {
+    e.preventDefault();
+    dz.style.transform = '';
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) await processUploadedFile(file);
+  });
+})();
+
+async function playAudio(mode) {
+  if (state.playingMode === mode) {
+    stopAudio();
+    return;
   }
-  const srcArr = mode === 'clean' ? state.clean : state.noisy;
-  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  state.activeAudioCtx = audioCtx;
-  const outRate = Math.max(8000, Math.min(44100, state.fs < 2000 ? 8000 : state.fs));
-  const len = Math.floor(outRate * 1.2);
-  const buffer = audioCtx.createBuffer(1, len, outRate);
-  const data = buffer.getChannelData(0);
-  const pitchShift = state.fs < 2000 && !state.uploadedClean ? 8 : 1;
-  for (let i = 0; i < len; i++) {
-    const idx = Math.floor(i * pitchShift * (srcArr.length / len)) % srcArr.length;
-    data[i] = Math.max(-1, Math.min(1, srcArr[idx] * 0.45));
+  stopAudio();
+  const ctx = ensureAudioCtx();
+  if (ctx.state === 'suspended') {
+    await ctx.resume();
   }
-  const source = audioCtx.createBufferSource();
+
+  let buffer;
+  if (state.uploadedAudioClean) {
+    const srcArr = mode === 'clean' ? state.uploadedAudioClean : (state.uploadedAudioNoisy || state.uploadedAudioClean);
+    const sr = Math.max(8000, Math.min(96000, Math.round(state.uploadedAudioFs)));
+    buffer = ctx.createBuffer(1, srcArr.length, sr);
+    const out = buffer.getChannelData(0);
+    for (let i = 0; i < srcArr.length; i++) {
+      out[i] = Math.max(-1, Math.min(1, srcArr[i] * 0.85));
+    }
+  } else if (state.uploadedClean) {
+    const srcArr = mode === 'clean' ? state.clean : state.noisy;
+    const sr = 16000;
+    const len = Math.floor(sr * 1.5);
+    buffer = ctx.createBuffer(1, len, sr);
+    const out = buffer.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      const pos = (i / len) * (srcArr.length - 1);
+      const i0 = Math.floor(pos);
+      const i1 = Math.min(srcArr.length - 1, i0 + 1);
+      const frac = pos - i0;
+      const sample = srcArr[i0] * (1 - frac) + srcArr[i1] * frac;
+      out[i] = Math.max(-1, Math.min(1, sample * 0.75));
+    }
+  } else {
+    const sr = 16000;
+    const dur = 1.5;
+    const len = Math.floor(sr * dur);
+    const freq = parseFloat(document.getElementById('freqSlider').value);
+    const playFreq = freq < 80 ? freq * 6 : freq;
+    const waveform = document.getElementById('waveformSelect').value;
+    const noiseType = document.getElementById('noiseTypeSelect').value;
+    const noiseAmp = parseFloat(document.getElementById('noiseAmpSlider').value);
+    const cleanPlay = new Float32Array(len);
+    for (let i = 0; i < len; i++) {
+      const tv = i / sr;
+      const ph = 2 * Math.PI * playFreq * tv;
+      let v = 0;
+      if (waveform === 'sine') v = Math.sin(ph);
+      else if (waveform === 'cosine') v = Math.cos(ph);
+      else if (waveform === 'square') v = Math.sin(ph) >= 0 ? 1 : -1;
+      else if (waveform === 'sawtooth') v = 2 * ((tv * playFreq) - Math.floor(0.5 + tv * playFreq));
+      else v = 0.7 * Math.sin(ph) + 0.3 * Math.sin(2 * Math.PI * playFreq * 2.5 * tv);
+      cleanPlay[i] = v;
+    }
+    const srcArr = mode === 'clean'
+      ? cleanPlay
+      : buildNoisyAudioBuffer(cleanPlay, noiseType, noiseAmp, state.seed + 777);
+    buffer = ctx.createBuffer(1, len, sr);
+    const out = buffer.getChannelData(0);
+    const fadeLen = Math.floor(sr * 0.02);
+    for (let i = 0; i < len; i++) {
+      let env = 1;
+      if (i < fadeLen) env = i / fadeLen;
+      else if (i > len - fadeLen) env = (len - i) / fadeLen;
+      out[i] = Math.max(-1, Math.min(1, srcArr[i] * 0.4 * env));
+    }
+  }
+
+  const source = ctx.createBufferSource();
   source.buffer = buffer;
-  source.connect(audioCtx.destination);
+  source.connect(ctx.destination);
+  state.activeSource = source;
+  state.playingMode = mode;
+  updateAudioButtons();
   source.onended = () => {
-    if (state.activeAudioCtx === audioCtx) {
-      audioCtx.close().catch(() => {});
-      state.activeAudioCtx = null;
+    if (state.activeSource === source) {
+      state.activeSource = null;
+      state.playingMode = null;
+      updateAudioButtons();
     }
   };
   source.start();
@@ -2051,8 +2294,9 @@ function downloadCsv() {
 }
 
 function downloadWav() {
-  const sr = Math.max(8000, Math.round(state.fs));
-  const samples = state.noisy;
+  const useFull = Boolean(state.uploadedAudioNoisy);
+  const samples = useFull ? state.uploadedAudioNoisy : state.noisy;
+  const sr = useFull ? Math.round(state.uploadedAudioFs) : Math.max(8000, Math.round(state.fs));
   const buffer = new ArrayBuffer(44 + samples.length * 2);
   const view = new DataView(buffer);
   const writeStr = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
@@ -2069,7 +2313,7 @@ function downloadWav() {
   view.setUint16(34, 16, true);
   writeStr(36, 'data');
   view.setUint32(40, samples.length * 2, true);
-  const maxAbs = Math.max(1, ...Array.from(samples, Math.abs));
+  const maxAbs = Math.max(1, getMaxAbs(samples));
   for (let i = 0; i < samples.length; i++) {
     const s = Math.max(-1, Math.min(1, samples[i] / maxAbs));
     view.setInt16(44 + i * 2, s * 32767, true);
