@@ -15,9 +15,10 @@
   --surface-alt: #f8faf9;
   --border: #dce3df;
   --tx: #111815;
-  --tx-muted: #5a6b63;
+  --tx-muted: #52635b;
   --accent: #0d9488;
   --accent-hover: #0f766e;
+  --accent-ink: #ffffff;
   --accent-soft: #e6f7f5;
   --secondary: #ea580c;
   --violet: #0284c7;
@@ -31,41 +32,43 @@
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --plot-bg: #fbfdfc;
-  --plot-grid: #e4ebe7;
+  --plot-grid: #e1e9e4;
 }
 
 [data-theme="scope"] {
   --bg: #080c0b;
   --surface: #101715;
   --surface-alt: #151e1b;
-  --border: #23322d;
+  --border: #273832;
   --tx: #ecfdf5;
-  --tx-muted: #86a397;
+  --tx-muted: #9eb9ad;
   --accent: #14b8a6;
   --accent-hover: #2dd4bf;
-  --accent-soft: rgba(20, 184, 166, 0.14);
+  --accent-ink: #042f2e;
+  --accent-soft: rgba(20, 184, 166, 0.16);
   --secondary: #fb923c;
   --violet: #38bdf8;
   --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
   --plot-bg: #070b0a;
-  --plot-grid: #192621;
+  --plot-grid: #21322b;
 }
 
 [data-theme="amber"] {
   --bg: #12100e;
   --surface: #1b1815;
   --surface-alt: #24201b;
-  --border: #352e27;
+  --border: #3d342c;
   --tx: #faf7f2;
-  --tx-muted: #b0a396;
+  --tx-muted: #c2b5a8;
   --accent: #f59e0b;
   --accent-hover: #fbbf24;
-  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-ink: #1c1406;
+  --accent-soft: rgba(245, 158, 11, 0.16);
   --secondary: #38bdf8;
   --violet: #34d399;
   --shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
   --plot-bg: #100e0c;
-  --plot-grid: #2a241e;
+  --plot-grid: #342c24;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -86,48 +89,52 @@ body {
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(12px);
 }
+@media (max-width: 960px) {
+  .topbar { position: static; }
+}
 .topbar-inner {
-  max-width: 1360px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 12px 24px;
+  padding: 10px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 .brand-mark {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
   background: linear-gradient(135deg, var(--accent) 0%, var(--violet) 100%);
-  color: #fff;
+  color: var(--accent-ink);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
-  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+  font-size: 1.05rem;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
 }
 .brand-text h1 {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 .brand-text p {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--tx-muted);
 }
 
 .nav-pills {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   background: var(--surface-alt);
   padding: 4px;
   border-radius: 999px;
@@ -139,27 +146,29 @@ body {
   background: transparent;
   color: var(--tx-muted);
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 8px 15px;
+  padding: 7px 12px;
   border-radius: 999px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   transition: all 0.18s ease;
+  white-space: nowrap;
 }
 .tab-btn:hover { color: var(--tx); }
 .tab-btn.active {
   background: var(--accent);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25);
+  color: var(--accent-ink);
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.22);
 }
 
 .topbar-actions {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 .theme-switch {
   display: flex;
@@ -173,7 +182,8 @@ body {
   border: none;
   background: transparent;
   color: var(--tx-muted);
-  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
   font-weight: 600;
   padding: 5px 10px;
   border-radius: 999px;
@@ -186,10 +196,20 @@ body {
   box-shadow: var(--shadow);
 }
 
+@media (max-width: 640px) {
+  .topbar-inner { padding: 10px 14px; gap: 10px; }
+  .nav-pills { border-radius: 14px; width: 100%; justify-content: space-between; }
+  .tab-btn { flex: 1 1 46%; justify-content: center; padding: 7px 8px; font-size: 0.78rem; }
+  .topbar-actions { width: 100%; justify-content: flex-end; }
+}
+
 .shell {
-  max-width: 1360px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 22px 24px 48px;
+  padding: 20px 24px 48px;
+}
+@media (max-width: 640px) {
+  .shell { padding: 14px 14px 36px; }
 }
 
 .tab-panel { display: none; }
@@ -197,7 +217,7 @@ body {
 
 .workbench {
   display: grid;
-  grid-template-columns: 330px 1fr;
+  grid-template-columns: 325px 1fr;
   gap: 22px;
   align-items: start;
 }
@@ -209,10 +229,10 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  padding: 20px;
+  padding: 18px;
   box-shadow: var(--shadow);
   position: sticky;
-  top: 82px;
+  top: 76px;
 }
 @media (max-width: 1024px) {
   .dock { position: static; }
@@ -220,7 +240,7 @@ body {
 
 .dock-section-title {
   font-family: var(--font-display);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -235,24 +255,24 @@ body {
   border: 1.5px dashed var(--accent);
   background: var(--accent-soft);
   border-radius: var(--radius-lg);
-  padding: 14px;
+  padding: 13px;
   text-align: center;
   cursor: pointer;
   display: block;
-  transition: transform 0.15s ease, border-color 0.15s ease;
-  margin-bottom: 16px;
+  transition: transform 0.15s ease;
+  margin-bottom: 14px;
 }
 .dropzone:hover { transform: translateY(-1px); }
 .dropzone input[type="file"] { display: none; }
-.dropzone i { font-size: 1.3rem; color: var(--accent); margin-bottom: 5px; display: block; }
-.dropzone strong { font-size: 0.86rem; display: block; }
+.dropzone i { font-size: 1.25rem; color: var(--accent); margin-bottom: 4px; display: block; }
+.dropzone strong { font-size: 0.85rem; display: block; }
 .dropzone span { font-size: 0.74rem; color: var(--tx-muted); }
 
 .preset-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .btn {
   display: inline-flex;
@@ -265,7 +285,7 @@ body {
   background: var(--surface-alt);
   color: var(--tx);
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.16s ease;
@@ -275,7 +295,7 @@ body {
 .btn-accent {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff !important;
+  color: var(--accent-ink) !important;
 }
 .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .btn-active {
@@ -284,18 +304,18 @@ body {
   color: var(--accent);
 }
 
-.field { margin-bottom: 14px; }
+.field { margin-bottom: 13px; }
 .field-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   font-weight: 600;
   margin-bottom: 5px;
 }
 .mono-tag {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   background: var(--accent-soft);
   color: var(--accent);
   padding: 2px 8px;
@@ -310,7 +330,7 @@ select {
   background: var(--surface-alt);
   color: var(--tx);
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   outline: none;
 }
 select:focus { border-color: var(--accent); }
@@ -327,7 +347,14 @@ input[type="range"] {
 .divider {
   height: 1px;
   background: var(--border);
-  margin: 16px 0;
+  margin: 14px 0;
+}
+
+.audio-hint {
+  font-size: 0.72rem;
+  color: var(--tx-muted);
+  text-align: center;
+  margin-bottom: 10px;
 }
 
 .status-banner {
@@ -358,7 +385,7 @@ input[type="range"] {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 14px 16px;
+  padding: 13px 15px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
@@ -368,21 +395,22 @@ input[type="range"] {
   font-size: 0.74rem;
   font-weight: 600;
   color: var(--tx-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   display: flex;
   align-items: center;
   gap: 6px;
 }
+.kpi-upper { text-transform: uppercase; }
 .kpi-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
+  flex-shrink: 0;
 }
 .kpi-val {
   font-family: var(--font-mono);
-  font-size: 1.24rem;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 
@@ -398,7 +426,7 @@ input[type="range"] {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 14px 16px;
+  padding: 14px 15px;
   box-shadow: var(--shadow);
 }
 .scope-card.full { grid-column: 1 / -1; }
@@ -406,12 +434,13 @@ input[type="range"] {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   margin-bottom: 10px;
   gap: 8px;
 }
 .scope-title {
   font-family: var(--font-display);
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -419,29 +448,30 @@ input[type="range"] {
 }
 .scope-readout {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--tx-muted);
   background: var(--surface-alt);
   border: 1px solid var(--border);
   padding: 3px 9px;
   border-radius: 999px;
+  white-space: nowrap;
 }
 .scope-canvas {
   width: 100%;
-  height: 220px;
+  height: 240px;
   display: block;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--plot-bg);
   cursor: crosshair;
 }
-.scope-card.full .scope-canvas { height: 260px; }
+.scope-card.full .scope-canvas { height: 280px; }
 
 .panel-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  padding: 22px;
+  padding: 20px;
   box-shadow: var(--shadow);
   margin-bottom: 20px;
 }
@@ -457,7 +487,7 @@ input[type="range"] {
 }
 .panel-title {
   font-family: var(--font-display);
-  font-size: 1.14rem;
+  font-size: 1.12rem;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -465,21 +495,22 @@ input[type="range"] {
 }
 .panel-title i { color: var(--accent); }
 
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
 }
 .data-table th, .data-table td {
-  padding: 11px 14px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   text-align: left;
+  white-space: nowrap;
 }
 .data-table th {
   color: var(--tx-muted);
   font-weight: 600;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   background: var(--surface-alt);
@@ -505,8 +536,8 @@ input[type="range"] {
   font-weight: 600;
 }
 .var-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
-.var-tile.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-.var-tile span { display: block; font-size: 0.74rem; opacity: 0.85; font-family: var(--font-sans); font-weight: 500; margin-top: 2px; }
+.var-tile.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.var-tile span { display: block; font-size: 0.74rem; opacity: 0.88; font-family: var(--font-sans); font-weight: 500; margin-top: 2px; }
 
 .code-shell {
   background: #0b1110;
@@ -514,11 +545,11 @@ input[type="range"] {
   padding: 18px;
   border-radius: var(--radius-lg);
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  line-height: 1.6;
+  font-size: 0.81rem;
+  line-height: 1.58;
   overflow-x: auto;
   border: 1px solid #1f2e29;
-  max-height: 460px;
+  max-height: 480px;
 }
 
 .theory-split {
@@ -547,6 +578,12 @@ input[type="range"] {
   background: var(--surface-alt);
 }
 .faq-q {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--tx);
+  font-family: var(--font-sans);
+  text-align: left;
   padding: 14px 16px;
   cursor: pointer;
   display: flex;
@@ -555,7 +592,6 @@ input[type="range"] {
   gap: 12px;
   font-weight: 600;
   font-size: 0.92rem;
-  user-select: none;
 }
 .faq-q:hover { color: var(--accent); }
 .faq-q i { transition: transform 0.25s ease; flex-shrink: 0; }
@@ -591,7 +627,7 @@ footer {
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="brand-mark"><i class="fa-solid fa-waveform-lines fa-wave-square"></i></div>
+      <div class="brand-mark"><i class="fa-solid fa-wave-square"></i></div>
       <div class="brand-text">
         <h1>DSP Studio &bull; 5-Amaliy Mashg'ulot</h1>
         <p>Shovqin va tasodifiy jarayonlarni spektral tahlil qilish</p>
@@ -599,17 +635,17 @@ footer {
     </div>
 
     <nav class="nav-pills">
-      <button class="tab-btn active" onclick="switchTab('tabLab', this)"><i class="fa-solid fa-sliders"></i> Laboratoriya</button>
-      <button class="tab-btn" onclick="switchTab('tabStats', this)"><i class="fa-solid fa-chart-column"></i> Statistika &amp; Spektrogramma</button>
-      <button class="tab-btn" onclick="switchTab('tabCode', this)"><i class="fa-brands fa-python"></i> Variantlar &amp; Python</button>
-      <button class="tab-btn" onclick="switchTab('tabTheory', this)"><i class="fa-solid fa-book"></i> Nazariya &amp; Savollar</button>
+      <button type="button" class="tab-btn active" onclick="switchTab('tabLab', this)"><i class="fa-solid fa-sliders"></i> Laboratoriya</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tabStats', this)"><i class="fa-solid fa-chart-column"></i> Statistika &amp; Spektrogramma</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tabCode', this)"><i class="fa-brands fa-python"></i> Variantlar &amp; Python</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tabTheory', this)"><i class="fa-solid fa-book"></i> Nazariya &amp; Savollar</button>
     </nav>
 
     <div class="topbar-actions">
       <div class="theme-switch">
-        <button class="theme-btn active" onclick="setTheme('light', this)">Laboratoriya</button>
-        <button class="theme-btn" onclick="setTheme('scope', this)">Ossillograf</button>
-        <button class="theme-btn" onclick="setTheme('amber', this)">Amber</button>
+        <button type="button" class="theme-btn active" onclick="setTheme('light', this)">Yorug'</button>
+        <button type="button" class="theme-btn" onclick="setTheme('scope', this)">Ossillograf</button>
+        <button type="button" class="theme-btn" onclick="setTheme('amber', this)">Amber</button>
       </div>
     </div>
   </div>
@@ -621,7 +657,7 @@ footer {
       <aside class="dock">
         <div class="dock-section-title">
           <span>Signal Manbasi</span>
-          <button class="btn" style="padding:4px 9px; font-size:0.75rem;" onclick="regenerateNoise()"><i class="fa-solid fa-dice"></i> Yangi shovqin</button>
+          <button type="button" class="btn" style="padding:4px 9px; font-size:0.75rem;" onclick="regenerateNoise()"><i class="fa-solid fa-dice"></i> Yangi shovqin</button>
         </div>
 
         <label class="dropzone">
@@ -633,14 +669,14 @@ footer {
 
         <div id="uploadedBanner" class="status-banner">
           <span><i class="fa-solid fa-circle-check"></i> <strong id="uploadedFileName">fayl</strong></span>
-          <button class="btn" style="padding:3px 8px; font-size:0.74rem;" onclick="clearUploadedSignal()">Tozalash</button>
+          <button type="button" class="btn" style="padding:3px 8px; font-size:0.74rem;" onclick="clearUploadedSignal()">Tozalash</button>
         </div>
 
         <div class="preset-row">
-          <button class="btn btn-active" onclick="loadPreset(50, 'sine', 'white', 0.3, this)">50 Hz Asosiy</button>
-          <button class="btn" onclick="loadPreset(10, 'sine', 'white', 0.3, this)">10 Hz (Var 1)</button>
-          <button class="btn" onclick="loadPreset(25, 'sine', 'pink', 0.35, this)">25 Hz + Pink</button>
-          <button class="btn" onclick="loadPreset(30, 'multitone', 'impulse', 0.25, this)">Multi + Impuls</button>
+          <button type="button" class="btn btn-active" onclick="loadPreset(50, 'sine', 'white', 0.3, this)">50 Hz Asosiy</button>
+          <button type="button" class="btn" onclick="loadPreset(10, 'sine', 'white', 0.3, this)">10 Hz (Var 1)</button>
+          <button type="button" class="btn" onclick="loadPreset(25, 'sine', 'pink', 0.35, this)">25 Hz + Pink</button>
+          <button type="button" class="btn" onclick="loadPreset(30, 'multitone', 'impulse', 0.25, this)">Multi + Impuls</button>
         </div>
 
         <div class="divider"></div>
@@ -696,33 +732,34 @@ footer {
 
         <div class="divider"></div>
 
-        <div class="preset-row" style="margin-bottom:8px;">
-          <button class="btn" onclick="playAudio('clean')"><i class="fa-solid fa-play"></i> Asl audio</button>
-          <button class="btn btn-accent" onclick="playAudio('noisy')"><i class="fa-solid fa-volume-high"></i> Shovqinli</button>
+        <div class="preset-row" style="margin-bottom:6px;">
+          <button type="button" class="btn" onclick="playAudio('clean')"><i class="fa-solid fa-play"></i> Asl audio</button>
+          <button type="button" class="btn btn-accent" onclick="playAudio('noisy')"><i class="fa-solid fa-volume-high"></i> Shovqinli</button>
         </div>
+        <p class="audio-hint" id="audioHint">Past chastotali signallar eshitilishi uchun 8× chastotada tinglanadi</p>
         <div class="preset-row" style="margin-bottom:8px;">
-          <button class="btn" onclick="downloadAllChartsPng()"><i class="fa-solid fa-image"></i> PNG saqlash</button>
-          <button class="btn" onclick="downloadCsv()"><i class="fa-solid fa-file-csv"></i> CSV saqlash</button>
+          <button type="button" class="btn" onclick="downloadAllChartsPng()"><i class="fa-solid fa-image"></i> PNG saqlash</button>
+          <button type="button" class="btn" onclick="downloadCsv()"><i class="fa-solid fa-file-csv"></i> CSV saqlash</button>
         </div>
-        <button class="btn" style="width:100%;" onclick="downloadWav()"><i class="fa-solid fa-download"></i> Shovqinli WAV yuklash</button>
+        <button type="button" class="btn" style="width:100%;" onclick="downloadWav()"><i class="fa-solid fa-download"></i> Shovqinli WAV yuklash</button>
       </aside>
 
       <section class="stage">
         <div class="kpi-strip">
           <div class="kpi-pill">
-            <span class="kpi-label"><span class="kpi-dot"></span> Asosiy Chastota</span>
+            <span class="kpi-label"><span class="kpi-dot"></span><span class="kpi-upper">Asosiy Chastota</span></span>
             <span class="kpi-val" id="metricPeakFreq">50.0 Hz</span>
           </div>
           <div class="kpi-pill">
-            <span class="kpi-label"><span class="kpi-dot" style="background:var(--emerald);"></span> SNR Nisbati</span>
+            <span class="kpi-label"><span class="kpi-dot" style="background:var(--emerald);"></span><span class="kpi-upper">SNR Nisbati</span></span>
             <span class="kpi-val" id="metricSnr">0.00 dB</span>
           </div>
           <div class="kpi-pill">
-            <span class="kpi-label"><span class="kpi-dot" style="background:var(--secondary);"></span> Shovqin Std (σ)</span>
+            <span class="kpi-label"><span class="kpi-dot" style="background:var(--secondary);"></span><span class="kpi-upper">Shovqin Std</span> (σ)</span>
             <span class="kpi-val" id="metricNoiseStd">0.3000</span>
           </div>
           <div class="kpi-pill">
-            <span class="kpi-label"><span class="kpi-dot" style="background:var(--violet);"></span> Hisoblash</span>
+            <span class="kpi-label"><span class="kpi-dot" style="background:var(--violet);"></span><span class="kpi-upper">Hisoblash</span></span>
             <span class="kpi-val" id="metricSpeed">1001 • 1 ms</span>
           </div>
         </div>
@@ -817,7 +854,7 @@ footer {
   <div id="tabCode" class="tab-panel">
     <div class="panel-card">
       <div class="panel-head">
-        <div class="panel-title"><i class="fa-solid fa-grid-2 fa-table-cells"></i> 20 ta Topshiriq Varianti</div>
+        <div class="panel-title"><i class="fa-solid fa-table-cells"></i> 20 ta Topshiriq Varianti</div>
         <span style="font-size:0.84rem; color:var(--tx-muted);">Variantni bosing — laboratoriya darhol yangilanadi</span>
       </div>
       <div class="variants-matrix" id="variantsGrid"></div>
@@ -827,10 +864,11 @@ footer {
       <div class="panel-head">
         <div class="panel-title"><i class="fa-brands fa-python"></i> Izohsiz Professional Python Kodi</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-active" onclick="showCodeTab('main', this)">main.py</button>
-          <button class="btn" onclick="showCodeTab('analyzer', this)">signal_analyzer.py</button>
-          <button class="btn" onclick="copyCurrentCode()"><i class="fa-regular fa-copy"></i> Nusxalash</button>
-          <button class="btn btn-accent" onclick="downloadCurrentPy()"><i class="fa-solid fa-download"></i> .py yuklab olish</button>
+          <button type="button" class="btn btn-active" onclick="showCodeTab('main', this)">main.py</button>
+          <button type="button" class="btn" onclick="showCodeTab('analyzer', this)">signal_analyzer.py</button>
+          <button type="button" class="btn" onclick="showCodeTab('visualizer', this)">visualizer.py</button>
+          <button type="button" class="btn" onclick="copyCurrentCode()"><i class="fa-regular fa-copy"></i> Nusxalash</button>
+          <button type="button" class="btn btn-accent" onclick="downloadCurrentPy()"><i class="fa-solid fa-download"></i> .py yuklab olish</button>
         </div>
       </div>
       <pre class="code-shell" id="pythonCodeBox"></pre>
@@ -886,20 +924,20 @@ footer {
         </div>
 
         <div class="faq-card active">
-          <div class="faq-q" onclick="toggleFaq(this)">
+          <button type="button" class="faq-q" aria-expanded="true" onclick="toggleFaq(this)">
             <span>1. Shovqin nima va uni nima uchun tasodifiy jarayon sifatida tahlil qilish mumkin?</span>
             <i class="fa-solid fa-chevron-down"></i>
-          </div>
+          </button>
           <div class="faq-a">
             <strong>Shovqin</strong> — foydali signalga tasodifiy qo‘shilib xalaqit beruvchi tebranishlardir. Aniq vaqtdagi qiymatini oldindan aytib bo‘lmagani, ammo statistik xossalari (o‘rtacha qiymat, dispersiya, spektral quvvat zichligi) barqaror qonuniyatga bo‘ysungani uchun tasodifiy jarayon X(t) sifatida tahlil qilinadi.
           </div>
         </div>
 
         <div class="faq-card">
-          <div class="faq-q" onclick="toggleFaq(this)">
+          <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
             <span>2. rand va randn funksiyalari qanday farqlanadi?</span>
             <i class="fa-solid fa-chevron-down"></i>
-          </div>
+          </button>
           <div class="faq-a">
             <strong>rand</strong> (<code>np.random.rand</code>) — [0, 1] oralig‘ida <strong>tekis taqsimotli</strong> tasodifiy sonlar yaratadi.<br>
             <strong>randn</strong> (<code>np.random.randn</code>) — o‘rtacha qiymati 0 va standart og‘ishi 1 bo‘lgan <strong>normal (Gauss)</strong> taqsimotli sonlar yaratadi.
@@ -907,30 +945,30 @@ footer {
         </div>
 
         <div class="faq-card">
-          <div class="faq-q" onclick="toggleFaq(this)">
+          <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
             <span>3. O‘rtacha qiymat, dispersiya va standart og‘ish qanday hisoblanadi?</span>
             <i class="fa-solid fa-chevron-down"></i>
-          </div>
+          </button>
           <div class="faq-a">
             MATLAB’da <code>mean()</code>, <code>var()</code>, <code>std()</code>; Python’da (NumPy) esa <code>np.mean()</code>, <code>np.var()</code> va <code>np.std()</code> funksiyalari yordamida hisoblanadi (σ = √σ²).
           </div>
         </div>
 
         <div class="faq-card">
-          <div class="faq-q" onclick="toggleFaq(this)">
+          <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
             <span>4. Gistogramma va avtokorrelyatsiya funksiyasi nimani aniqlaydi?</span>
             <i class="fa-solid fa-chevron-down"></i>
-          </div>
+          </button>
           <div class="faq-a">
             <strong>Gistogramma</strong> qiymatlarning ehtimollik taqsimotini (Gauss yoki tekis), <strong>avtokorrelyatsiya Rₓ(τ)</strong> esa vaqt siljishlari orasidagi bog‘liqlikni ko‘rsatadi: oq shovqinda faqat τ = 0 da pik bo‘ladi, davriy signalda esa tebranish saqlanadi.
           </div>
         </div>
 
         <div class="faq-card">
-          <div class="faq-q" onclick="toggleFaq(this)">
+          <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
             <span>5. Signalga shovqin qo‘shish va SNR ni baholash qanday bajariladi?</span>
             <i class="fa-solid fa-chevron-down"></i>
-          </div>
+          </button>
           <div class="faq-a">
             Additiv model: <code>noisy_signal = signal + noise</code>. Signal-shovqin nisbati esa desibelda <code>SNR = 10 * log10(mean(signal^2) / mean(noise^2))</code> formulasi bilan hisoblanadi.
           </div>
@@ -952,47 +990,7 @@ const VARIANTS = {
   16: 20, 17: 25, 18: 30, 19: 40, 20: 50
 };
 
-const PYTHON_SNIPPETS = {
-  main: `import numpy as np
-from signal_analyzer import VARIANT_FREQUENCIES, analyze_signal, export_csv
-from visualizer import generate_all_figures
-from pathlib import Path
-
-
-def run_task(variant: int | None = None, freq: float = 50.0, noise_amp: float = 0.3, noise_type: str = "white") -> None:
-    target_freq = VARIANT_FREQUENCIES[variant] if variant else freq
-    result = analyze_signal(
-        frequency=target_freq,
-        noise_amplitude=noise_amp,
-        noise_type=noise_type,
-        waveform="sine",
-        duration=1.0,
-        fs=1000.0,
-        seed=42,
-    )
-    out_dir = Path("natijalar")
-    generate_all_figures(result, out_dir)
-    export_csv(result, str(out_dir / "signal_data.csv"))
-    print(f"F = {result.frequency:.1f} Hz | SNR = {result.stats['snr_db']:.2f} dB | Pik = {result.stats['dominant_freq_hz']:.1f} Hz")
-
-
-if __name__ == "__main__":
-    run_task()`,
-  analyzer: `import numpy as np
-from scipy import signal as sp_signal
-
-
-def generate_signal_and_noise(frequency: float = 50.0, noise_amp: float = 0.3, fs: float = 1000.0, seed: int = 42):
-    t = np.linspace(0.0, 1.0, int(fs) + 1)
-    rng = np.random.default_rng(seed)
-    clean_signal = np.sin(2.0 * np.pi * frequency * t)
-    noise = noise_amp * rng.standard_normal(t.shape)
-    noisy_signal = clean_signal + noise
-    snr_db = 10.0 * np.log10(np.mean(clean_signal ** 2) / np.mean(noise ** 2))
-    freqs, psd = sp_signal.welch(noisy_signal, fs=fs, window="hann", nperseg=256)
-    psd_db = 10.0 * np.log10(np.maximum(psd, 1e-14))
-    return t, clean_signal, noise, noisy_signal, snr_db, freqs, psd_db`
-};
+const PYTHON_SNIPPETS = {"main": "import argparse\nimport json\nfrom pathlib import Path\nfrom signal_analyzer import (\n    VARIANT_FREQUENCIES,\n    SignalAnalysisResult,\n    analyze_signal,\n    export_csv,\n)\nfrom visualizer import generate_all_figures\n\n\ndef print_report(result: SignalAnalysisResult, variant: int | None) -> None:\n    s = result.stats\n    header = (\n        f\"5-AMALIY MASHG'ULOT: SHOVQIN VA TASODIFIY JARAYON TAHLILI\"\n        if variant is None\n        else f\"5-AMALIY MASHG'ULOT | VARIANT #{variant} (F = {result.frequency:.0f} Hz)\"\n    )\n    print(\"=\" * 68)\n    print(header)\n    print(\"=\" * 68)\n    print(f\"Chastota (F)              : {result.frequency:.2f} Hz\")\n    print(f\"Diskretlash chastotasi    : {result.fs:.0f} Hz (N = {int(s['sample_count'])})\")\n    print(f\"Signal shakli             : {result.waveform}\")\n    print(f\"Shovqin turi              : {result.noise_type} (amplituda = {result.noise_amplitude:.3f})\")\n    print(\"-\" * 68)\n    print(f\"Shovqin o'rtacha qiymati  : {s['noise_mean']:.6f}\")\n    print(f\"Shovqin dispersiyasi      : {s['noise_variance']:.6f}\")\n    print(f\"Shovqin standart og'ishi  : {s['noise_std']:.6f}\")\n    print(f\"Shovqinli signal RMS      : {s['signal_rms']:.6f}\")\n    print(f\"Shovqinli signal Std      : {s['noisy_std']:.6f}\")\n    print(f\"Signal-Shovqin Nisbati    : {s['snr_db']:.2f} dB\")\n    print(f\"Spektrdagi asosiy chastota: {s['dominant_freq_hz']:.2f} Hz ({s['peak_spectrum_db']:.2f} dB)\")\n    print(\"=\" * 68)\n\n\ndef save_summary_json(result: SignalAnalysisResult, json_path: Path, variant: int | None) -> None:\n    payload = {\n        \"variant\": variant,\n        \"frequency_hz\": result.frequency,\n        \"fs_hz\": result.fs,\n        \"waveform\": result.waveform,\n        \"noise_type\": result.noise_type,\n        \"noise_amplitude\": result.noise_amplitude,\n        \"statistics\": result.stats,\n    }\n    json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding=\"utf-8\")\n\n\ndef run_all_variants(base_dir: Path, noise_amp: float, noise_type: str, seed: int) -> None:\n    summary = []\n    for var_id, freq in VARIANT_FREQUENCIES.items():\n        var_dir = base_dir / f\"variant_{var_id:02d}_{int(freq)}Hz\"\n        res = analyze_signal(\n            frequency=freq,\n            noise_amplitude=noise_amp,\n            noise_type=noise_type,\n            seed=seed + var_id,\n        )\n        generate_all_figures(res, var_dir)\n        export_csv(res, str(var_dir / \"signal_data.csv\"))\n        save_summary_json(res, var_dir / \"tahlil_natijalari.json\", var_id)\n        summary.append(\n            {\n                \"variant\": var_id,\n                \"frequency_hz\": freq,\n                \"snr_db\": round(res.stats[\"snr_db\"], 3),\n                \"dominant_freq_hz\": round(res.stats[\"dominant_freq_hz\"], 2),\n                \"noise_std\": round(res.stats[\"noise_std\"], 5),\n            }\n        )\n    (base_dir / \"barcha_variantlar.json\").write_text(\n        json.dumps(summary, indent=2, ensure_ascii=False), encoding=\"utf-8\"\n    )\n    print(f\"Barcha 20 ta variant natijalari saqlandi: {base_dir}\")\n\n\ndef parse_args() -> argparse.Namespace:\n    parser = argparse.ArgumentParser(\n        description=\"5-amaliy mashg'ulot: Shovqin va tasodifiy jarayonlar tahlili\"\n    )\n    parser.add_argument(\"--variant\", type=int, choices=range(1, 21), default=None)\n    parser.add_argument(\"--freq\", type=float, default=50.0)\n    parser.add_argument(\"--noise-amp\", type=float, default=0.3)\n    parser.add_argument(\n        \"--noise-type\",\n        choices=[\"white\", \"uniform\", \"pink\", \"brown\", \"impulse\"],\n        default=\"white\",\n    )\n    parser.add_argument(\n        \"--waveform\",\n        choices=[\"sine\", \"cosine\", \"square\", \"sawtooth\", \"multitone\"],\n        default=\"sine\",\n    )\n    parser.add_argument(\"--duration\", type=float, default=1.0)\n    parser.add_argument(\"--fs\", type=float, default=1000.0)\n    parser.add_argument(\"--seed\", type=int, default=42)\n    parser.add_argument(\"--output-dir\", type=Path, default=Path(\"natijalar\"))\n    parser.add_argument(\"--all-variants\", action=\"store_true\")\n    return parser.parse_args()\n\n\ndef main() -> None:\n    args = parse_args()\n    if args.all_variants:\n        run_all_variants(\n            args.output_dir / \"variantlar\",\n            noise_amp=args.noise_amp,\n            noise_type=args.noise_type,\n            seed=args.seed,\n        )\n        return\n\n    frequency = VARIANT_FREQUENCIES[args.variant] if args.variant else args.freq\n    result = analyze_signal(\n        frequency=frequency,\n        noise_amplitude=args.noise_amp,\n        noise_type=args.noise_type,\n        waveform=args.waveform,\n        duration=args.duration,\n        fs=args.fs,\n        seed=args.seed,\n    )\n    args.output_dir.mkdir(parents=True, exist_ok=True)\n    generate_all_figures(result, args.output_dir)\n    export_csv(result, str(args.output_dir / \"signal_data.csv\"))\n    save_summary_json(result, args.output_dir / \"tahlil_natijalari.json\", args.variant)\n    print_report(result, args.variant)\n    print(f\"Grafiklar va ma'lumotlar saqlandi: {args.output_dir.resolve()}\")\n\n\nif __name__ == \"__main__\":\n    main()", "analyzer": "from dataclasses import dataclass\nfrom typing import Dict, Tuple\nimport csv\nimport numpy as np\nfrom scipy import signal as sp_signal\n\n\nVARIANT_FREQUENCIES: Dict[int, float] = {\n    1: 10.0, 2: 15.0, 3: 20.0, 4: 25.0, 5: 30.0,\n    6: 40.0, 7: 50.0, 8: 10.0, 9: 15.0, 10: 20.0,\n    11: 30.0, 12: 40.0, 13: 50.0, 14: 10.0, 15: 15.0,\n    16: 20.0, 17: 25.0, 18: 30.0, 19: 40.0, 20: 50.0,\n}\n\n\n@dataclass(frozen=True)\nclass SignalAnalysisResult:\n    t: np.ndarray\n    fs: float\n    frequency: float\n    waveform: str\n    noise_type: str\n    noise_amplitude: float\n    clean_signal: np.ndarray\n    noise: np.ndarray\n    noisy_signal: np.ndarray\n    uniform_noise: np.ndarray\n    fft_freqs: np.ndarray\n    clean_fft_db: np.ndarray\n    noisy_fft_db: np.ndarray\n    psd_freqs: np.ndarray\n    noisy_psd_db: np.ndarray\n    spec_freqs: np.ndarray\n    spec_times: np.ndarray\n    spec_power_db: np.ndarray\n    autocorr_lags: np.ndarray\n    noise_autocorr: np.ndarray\n    noisy_autocorr: np.ndarray\n    stats: Dict[str, float]\n\n\ndef generate_time_axis(duration: float = 1.0, fs: float = 1000.0) -> np.ndarray:\n    num_samples = int(round(duration * fs)) + 1\n    return np.linspace(0.0, duration, num_samples)\n\n\ndef generate_waveform(\n    t: np.ndarray,\n    frequency: float,\n    amplitude: float = 1.0,\n    waveform: str = \"sine\",\n) -> np.ndarray:\n    phase = 2.0 * np.pi * frequency * t\n    if waveform == \"sine\":\n        return amplitude * np.sin(phase)\n    if waveform == \"cosine\":\n        return amplitude * np.cos(phase)\n    if waveform == \"square\":\n        return amplitude * sp_signal.square(phase)\n    if waveform == \"sawtooth\":\n        return amplitude * sp_signal.sawtooth(phase)\n    if waveform == \"multitone\":\n        return amplitude * (\n            0.7 * np.sin(phase) + 0.3 * np.sin(2.0 * np.pi * (frequency * 2.5) * t)\n        )\n    raise ValueError(f\"Noma'lum signal turi: {waveform}\")\n\n\ndef generate_colored_noise(\n    n: int,\n    exponent: float,\n    rng: np.random.Generator,\n) -> np.ndarray:\n    white = rng.standard_normal(n)\n    spectrum = np.fft.rfft(white)\n    freqs = np.fft.rfftfreq(n)\n    scale = np.ones_like(freqs)\n    nonzero = freqs > 0\n    scale[nonzero] = freqs[nonzero] ** (-exponent / 2.0)\n    colored = np.fft.irfft(spectrum * scale, n=n)\n    std = np.std(colored)\n    return colored / std if std > 0 else colored\n\n\ndef generate_noise(\n    n: int,\n    noise_type: str = \"white\",\n    amplitude: float = 0.3,\n    seed: int = 42,\n) -> Tuple[np.ndarray, np.ndarray]:\n    rng = np.random.default_rng(seed)\n    uniform_raw = rng.random(n) - 0.5\n    uniform_norm = uniform_raw / (np.std(uniform_raw) or 1.0)\n\n    if noise_type == \"white\":\n        base = rng.standard_normal(n)\n    elif noise_type == \"uniform\":\n        base = uniform_norm\n    elif noise_type == \"pink\":\n        base = generate_colored_noise(n, exponent=1.0, rng=rng)\n    elif noise_type == \"brown\":\n        base = generate_colored_noise(n, exponent=2.0, rng=rng)\n    elif noise_type == \"impulse\":\n        base = 0.15 * rng.standard_normal(n)\n        impulse_count = max(3, int(0.025 * n))\n        idx = rng.choice(n, size=impulse_count, replace=False)\n        signs = rng.choice([-1.0, 1.0], size=impulse_count)\n        base[idx] += signs * rng.uniform(2.5, 4.5, size=impulse_count)\n    else:\n        raise ValueError(f\"Noma'lum shovqin turi: {noise_type}\")\n\n    return amplitude * base, amplitude * uniform_norm\n\n\ndef compute_spectrum_db(\n    x: np.ndarray,\n    fs: float,\n) -> Tuple[np.ndarray, np.ndarray]:\n    n = len(x)\n    window = np.hanning(n)\n    windowed = x * window\n    scale = np.sum(window) / 2.0\n    fft_vals = np.fft.rfft(windowed)\n    mag = np.abs(fft_vals) / (scale if scale > 0 else 1.0)\n    freqs = np.fft.rfftfreq(n, d=1.0 / fs)\n    power_db = 20.0 * np.log10(np.maximum(mag, 1e-12))\n    return freqs, power_db\n\n\ndef compute_welch_psd_db(\n    x: np.ndarray,\n    fs: float,\n) -> Tuple[np.ndarray, np.ndarray]:\n    nperseg = min(256, len(x))\n    freqs, psd = sp_signal.welch(x, fs=fs, window=\"hann\", nperseg=nperseg)\n    psd_db = 10.0 * np.log10(np.maximum(psd, 1e-14))\n    return freqs, psd_db\n\n\ndef compute_spectrogram_db(\n    x: np.ndarray,\n    fs: float,\n) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:\n    nperseg = min(128, max(32, len(x) // 8))\n    noverlap = int(nperseg * 0.75)\n    freqs, times, sxx = sp_signal.spectrogram(\n        x, fs=fs, window=\"hann\", nperseg=nperseg, noverlap=noverlap\n    )\n    sxx_db = 10.0 * np.log10(np.maximum(sxx, 1e-14))\n    return freqs, times, sxx_db\n\n\ndef compute_autocorrelation(x: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:\n    centered = x - np.mean(x)\n    corr = np.correlate(centered, centered, mode=\"full\")\n    norm = corr[len(corr) // 2]\n    if norm > 0:\n        corr = corr / norm\n    lags = np.arange(-(len(x) - 1), len(x))\n    return lags, corr\n\n\ndef compute_snr_db(clean: np.ndarray, noise: np.ndarray) -> float:\n    signal_power = float(np.mean(clean ** 2))\n    noise_power = float(np.mean(noise ** 2))\n    if noise_power <= 1e-15:\n        return float(\"inf\")\n    return float(10.0 * np.log10(signal_power / noise_power))\n\n\ndef analyze_signal(\n    frequency: float = 50.0,\n    noise_amplitude: float = 0.3,\n    noise_type: str = \"white\",\n    waveform: str = \"sine\",\n    duration: float = 1.0,\n    fs: float = 1000.0,\n    seed: int = 42,\n) -> SignalAnalysisResult:\n    t = generate_time_axis(duration=duration, fs=fs)\n    clean = generate_waveform(t, frequency=frequency, amplitude=1.0, waveform=waveform)\n    noise, uniform_noise = generate_noise(\n        len(t), noise_type=noise_type, amplitude=noise_amplitude, seed=seed\n    )\n    noisy = clean + noise\n\n    fft_freqs, clean_fft_db = compute_spectrum_db(clean, fs)\n    _, noisy_fft_db = compute_spectrum_db(noisy, fs)\n    psd_freqs, noisy_psd_db = compute_welch_psd_db(noisy, fs)\n    spec_freqs, spec_times, spec_power_db = compute_spectrogram_db(noisy, fs)\n    lags, noise_autocorr = compute_autocorrelation(noise)\n    _, noisy_autocorr = compute_autocorrelation(noisy)\n\n    dominant_idx = int(np.argmax(noisy_fft_db))\n    stats = {\n        \"signal_mean\": float(np.mean(clean)),\n        \"signal_rms\": float(np.sqrt(np.mean(clean ** 2))),\n        \"noise_mean\": float(np.mean(noise)),\n        \"noise_variance\": float(np.var(noise)),\n        \"noise_std\": float(np.std(noise)),\n        \"noisy_mean\": float(np.mean(noisy)),\n        \"noisy_variance\": float(np.var(noisy)),\n        \"noisy_std\": float(np.std(noisy)),\n        \"noisy_peak_to_peak\": float(np.ptp(noisy)),\n        \"snr_db\": compute_snr_db(clean, noise),\n        \"dominant_freq_hz\": float(fft_freqs[dominant_idx]),\n        \"peak_spectrum_db\": float(noisy_fft_db[dominant_idx]),\n        \"sample_count\": float(len(t)),\n    }\n\n    return SignalAnalysisResult(\n        t=t,\n        fs=fs,\n        frequency=frequency,\n        waveform=waveform,\n        noise_type=noise_type,\n        noise_amplitude=noise_amplitude,\n        clean_signal=clean,\n        noise=noise,\n        noisy_signal=noisy,\n        uniform_noise=uniform_noise,\n        fft_freqs=fft_freqs,\n        clean_fft_db=clean_fft_db,\n        noisy_fft_db=noisy_fft_db,\n        psd_freqs=psd_freqs,\n        noisy_psd_db=noisy_psd_db,\n        spec_freqs=spec_freqs,\n        spec_times=spec_times,\n        spec_power_db=spec_power_db,\n        autocorr_lags=lags,\n        noise_autocorr=noise_autocorr,\n        noisy_autocorr=noisy_autocorr,\n        stats=stats,\n    )\n\n\ndef export_csv(result: SignalAnalysisResult, csv_path: str) -> None:\n    with open(csv_path, \"w\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.writer(f)\n        writer.writerow([\"vaqt_s\", \"asl_signal\", \"shovqin\", \"shovqinli_signal\"])\n        for t_val, s_val, n_val, ns_val in zip(\n            result.t, result.clean_signal, result.noise, result.noisy_signal\n        ):\n            writer.writerow([f\"{t_val:.6f}\", f\"{s_val:.8f}\", f\"{n_val:.8f}\", f\"{ns_val:.8f}\"])", "visualizer": "from pathlib import Path\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nimport numpy as np\nfrom signal_analyzer import SignalAnalysisResult\n\n\nplt.rcParams.update(\n    {\n        \"figure.facecolor\": \"#ffffff\",\n        \"axes.facecolor\": \"#ffffff\",\n        \"axes.edgecolor\": \"#cbd5e1\",\n        \"axes.grid\": True,\n        \"grid.color\": \"#e2e8f0\",\n        \"grid.linestyle\": \"-\",\n        \"grid.linewidth\": 0.7,\n        \"font.size\": 10,\n        \"axes.titlesize\": 12,\n        \"axes.titleweight\": \"bold\",\n    }\n)\n\n\ndef plot_single_series(\n    t: np.ndarray,\n    y: np.ndarray,\n    title: str,\n    legend_label: str,\n    color: str,\n    output_path: Path,\n) -> None:\n    fig, ax = plt.subplots(figsize=(9, 4.8), dpi=160)\n    ax.plot(t, y, color=color, linewidth=1.1, label=legend_label)\n    ax.set_title(title)\n    ax.set_xlabel(\"Vaqt (s)\")\n    ax.set_ylabel(\"Amplituda\")\n    ax.set_xlim(float(t[0]), float(t[-1]))\n    ax.legend(loc=\"upper right\", frameon=True)\n    fig.tight_layout()\n    fig.savefig(output_path, dpi=160)\n    plt.close(fig)\n\n\ndef plot_signal_analyzer_dashboard(\n    result: SignalAnalysisResult,\n    output_path: Path,\n) -> None:\n    fig = plt.figure(figsize=(12, 8.5), dpi=160)\n    gs = fig.add_gridspec(3, 1, height_ratios=[1, 1, 1.15], hspace=0.38)\n\n    ax_time = fig.add_subplot(gs[0])\n    zoom_end = min(float(result.t[-1]), 0.25)\n    mask = result.t <= zoom_end\n    ax_time.plot(\n        result.t[mask],\n        result.noisy_signal[mask],\n        color=\"#7c3aed\",\n        linewidth=1.15,\n        label=\"Shovqinli signal\",\n    )\n    ax_time.plot(\n        result.t[mask],\n        result.clean_signal[mask],\n        color=\"#2563eb\",\n        linewidth=1.0,\n        alpha=0.65,\n        linestyle=\"--\",\n        label=f\"Asl signal ({result.frequency:.0f} Hz)\",\n    )\n    ax_time.set_title(\n        f\"Signal Analyzer: Vaqt sohasi (0 - {zoom_end:.2f} s) | SNR = {result.stats['snr_db']:.2f} dB\"\n    )\n    ax_time.set_xlabel(\"Vaqt (s)\")\n    ax_time.set_ylabel(\"Amplituda\")\n    ax_time.legend(loc=\"upper right\")\n\n    ax_spec = fig.add_subplot(gs[1])\n    ax_spec.plot(\n        result.fft_freqs,\n        result.noisy_fft_db,\n        color=\"#7c3aed\",\n        linewidth=1.1,\n        label=\"FFT Quvvat spektri (dB)\",\n    )\n    ax_spec.plot(\n        result.psd_freqs,\n        result.noisy_psd_db,\n        color=\"#059669\",\n        linewidth=1.4,\n        label=\"Welch PSD (dB/Hz)\",\n    )\n    ax_spec.axvline(\n        result.stats[\"dominant_freq_hz\"],\n        color=\"#ef4444\",\n        linestyle=\":\",\n        linewidth=1.2,\n        label=f\"Pik chastota: {result.stats['dominant_freq_hz']:.1f} Hz\",\n    )\n    ax_spec.set_title(\"Spektral tahlil (Power Spectrum)\")\n    ax_spec.set_xlabel(\"Chastota (Hz)\")\n    ax_spec.set_ylabel(\"Quvvat (dB)\")\n    ax_spec.set_xlim(0.0, result.fs / 2.0)\n    ax_spec.legend(loc=\"upper right\")\n\n    ax_tf = fig.add_subplot(gs[2])\n    pcm = ax_tf.pcolormesh(\n        result.spec_times,\n        result.spec_freqs,\n        result.spec_power_db,\n        shading=\"gouraud\",\n        cmap=\"viridis\",\n    )\n    ax_tf.set_title(\"Vaqt-chastota spektrogrammasi (Time-Frequency)\")\n    ax_tf.set_xlabel(\"Vaqt (s)\")\n    ax_tf.set_ylabel(\"Chastota (Hz)\")\n    ax_tf.set_ylim(0.0, min(result.fs / 2.0, max(150.0, result.frequency * 4.0)))\n    cbar = fig.colorbar(pcm, ax=ax_tf, pad=0.02)\n    cbar.set_label(\"Quvvat (dB)\")\n\n    fig.savefig(output_path, dpi=160, bbox_inches=\"tight\")\n    plt.close(fig)\n\n\ndef plot_statistical_analysis(\n    result: SignalAnalysisResult,\n    output_path: Path,\n) -> None:\n    fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), dpi=160)\n\n    ax_hist = axes[0]\n    ax_hist.hist(\n        result.noise,\n        bins=32,\n        density=True,\n        alpha=0.7,\n        color=\"#2563eb\",\n        edgecolor=\"#ffffff\",\n        label=f\"Shovqin ({result.noise_type})\",\n    )\n    ax_hist.hist(\n        result.uniform_noise,\n        bins=32,\n        density=True,\n        alpha=0.4,\n        color=\"#f59e0b\",\n        edgecolor=\"#ffffff\",\n        label=\"Tekis taqsimot (rand)\",\n    )\n    mu = result.stats[\"noise_mean\"]\n    sigma = max(result.stats[\"noise_std\"], 1e-6)\n    x_grid = np.linspace(mu - 3.5 * sigma, mu + 3.5 * sigma, 200)\n    gaussian_pdf = (1.0 / (sigma * np.sqrt(2.0 * np.pi))) * np.exp(\n        -0.5 * ((x_grid - mu) / sigma) ** 2\n    )\n    ax_hist.plot(x_grid, gaussian_pdf, color=\"#dc2626\", linewidth=1.8, label=\"Nazariy Gauss\")\n    ax_hist.set_title(\"Shovqin gistogrammasi (randn vs rand)\")\n    ax_hist.set_xlabel(\"Qiymat\")\n    ax_hist.set_ylabel(\"Ehtimollik zichligi\")\n    ax_hist.legend(loc=\"upper right\", fontsize=8.5)\n\n    ax_corr = axes[1]\n    max_lag = min(150, len(result.t) - 1)\n    mid = len(result.autocorr_lags) // 2\n    sl = slice(mid - max_lag, mid + max_lag + 1)\n    ax_corr.plot(\n        result.autocorr_lags[sl],\n        result.noisy_autocorr[sl],\n        color=\"#7c3aed\",\n        linewidth=1.1,\n        label=\"Shovqinli signal Rx(tau)\",\n    )\n    ax_corr.plot(\n        result.autocorr_lags[sl],\n        result.noise_autocorr[sl],\n        color=\"#059669\",\n        linewidth=1.2,\n        alpha=0.85,\n        label=\"Shovqin Rx(tau)\",\n    )\n    ax_corr.set_title(\"Normallashtirilgan avtokorrelyatsiya funksiyasi\")\n    ax_corr.set_xlabel(\"Kechikish (lag)\")\n    ax_corr.set_ylabel(\"Rx(tau)\")\n    ax_corr.legend(loc=\"upper right\", fontsize=8.5)\n\n    fig.tight_layout()\n    fig.savefig(output_path, dpi=160)\n    plt.close(fig)\n\n\ndef generate_all_figures(\n    result: SignalAnalysisResult,\n    output_dir: Path,\n) -> None:\n    output_dir.mkdir(parents=True, exist_ok=True)\n    plot_single_series(\n        result.t,\n        result.clean_signal,\n        f\"Signal (F = {result.frequency:.0f} Hz)\",\n        \"Asl signal\",\n        \"#0072bd\",\n        output_dir / \"01_signal.png\",\n    )\n    plot_single_series(\n        result.t,\n        result.noise,\n        f\"Shovqin ({result.noise_type}, sigma={result.noise_amplitude:.2f})\",\n        \"Shovqin\",\n        \"#0072bd\",\n        output_dir / \"02_shovqin.png\",\n    )\n    plot_single_series(\n        result.t,\n        result.noisy_signal,\n        \"Shovqinli signal\",\n        \"Shovqinli signal\",\n        \"#0072bd\",\n        output_dir / \"03_shovqinli_signal.png\",\n    )\n    plot_signal_analyzer_dashboard(\n        result,\n        output_dir / \"04_signal_analyzer_spektr.png\",\n    )\n    plot_statistical_analysis(\n        result,\n        output_dir / \"05_statistik_tahlil.png\",\n    )"};
 
 const state = {
   fs: 1000,
@@ -1017,7 +1015,8 @@ const state = {
   specFreqs: [],
   specMatrix: [],
   stats: {},
-  currentCodeTab: 'main'
+  currentCodeTab: 'main',
+  activeAudioCtx: null
 };
 
 function mulberry32(seed) {
@@ -1370,6 +1369,9 @@ function updateSimulation() {
   document.getElementById('metricSnr').textContent = snrDb > 90 ? '∞ dB' : snrDb.toFixed(2) + ' dB';
   document.getElementById('metricNoiseStd').textContent = noiseStats.std.toFixed(4);
   document.getElementById('metricSpeed').textContent = `${n} • ${elapsed} ms`;
+  document.getElementById('audioHint').textContent = state.uploadedClean
+    ? `Yuklangan audio asl tezlikda (${Math.round(state.fs)} Hz) tinglanadi`
+    : 'Past chastotali signallar eshitilishi uchun 8× chastotada tinglanadi';
 
   updateStatsTable();
   renderAllCanvases();
@@ -1379,13 +1381,15 @@ function getThemeColors() {
   const s = getComputedStyle(document.body);
   return {
     bg: s.getPropertyValue('--plot-bg').trim() || '#fbfdfc',
-    grid: s.getPropertyValue('--plot-grid').trim() || '#e4ebe7',
+    grid: s.getPropertyValue('--plot-grid').trim() || '#e1e9e4',
     tx: s.getPropertyValue('--tx').trim() || '#111815',
-    muted: s.getPropertyValue('--tx-muted').trim() || '#5a6b63',
+    muted: s.getPropertyValue('--tx-muted').trim() || '#52635b',
     accent: s.getPropertyValue('--accent').trim() || '#0d9488',
     secondary: s.getPropertyValue('--secondary').trim() || '#ea580c',
     violet: s.getPropertyValue('--violet').trim() || '#0284c7',
-    emerald: s.getPropertyValue('--emerald').trim() || '#10b981'
+    emerald: s.getPropertyValue('--emerald').trim() || '#10b981',
+    surface: s.getPropertyValue('--surface').trim() || '#ffffff',
+    border: s.getPropertyValue('--border').trim() || '#dce3df'
   };
 }
 
@@ -1393,7 +1397,7 @@ function setupCanvas(canvas) {
   const dpr = window.devicePixelRatio || 1;
   const rect = canvas.getBoundingClientRect();
   const w = Math.max(300, Math.round(rect.width || canvas.clientWidth || 500));
-  const h = Math.max(180, Math.round(rect.height || canvas.clientHeight || 220));
+  const h = Math.max(190, Math.round(rect.height || canvas.clientHeight || 240));
   canvas.width = w * dpr;
   canvas.height = h * dpr;
   const ctx = canvas.getContext('2d');
@@ -1401,12 +1405,57 @@ function setupCanvas(canvas) {
   return { ctx, w, h };
 }
 
-function drawLinePlot(canvasId, xData, seriesList, xMin, xMax, yRangeFixed, hoverPos) {
+function formatTick(val, span) {
+  if (Math.abs(val) < 1e-9) return '0';
+  if (Math.abs(span) >= 20) return Math.round(val).toString();
+  if (Math.abs(span) >= 2) return val.toFixed(1);
+  return val.toFixed(2);
+}
+
+function drawLegendBox(ctx, items, xRight, yTop, theme) {
+  const active = items.filter(it => it.label);
+  if (!active.length) return;
+  ctx.font = '11px Plus Jakarta Sans, sans-serif';
+  let maxW = 0;
+  for (const it of active) {
+    const tw = ctx.measureText(it.label).width;
+    if (tw > maxW) maxW = tw;
+  }
+  const boxW = maxW + 30;
+  const boxH = active.length * 17 + 8;
+  const bx = xRight - boxW;
+  const by = yTop;
+
+  ctx.save();
+  ctx.fillStyle = theme.surface;
+  ctx.globalAlpha = 0.88;
+  ctx.fillRect(bx, by, boxW, boxH);
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = theme.border;
+  ctx.lineWidth = 1;
+  ctx.strokeRect(bx, by, boxW, boxH);
+
+  active.forEach((it, idx) => {
+    const iy = by + 13 + idx * 17;
+    ctx.strokeStyle = it.color;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(bx + 7, iy - 3);
+    ctx.lineTo(bx + 20, iy - 3);
+    ctx.stroke();
+    ctx.fillStyle = theme.tx;
+    ctx.textAlign = 'left';
+    ctx.fillText(it.label, bx + 25, iy);
+  });
+  ctx.restore();
+}
+
+function drawLinePlot(canvasId, xData, seriesList, xLabel, yLabel, xMin, xMax, yRangeFixed, hoverPos) {
   const canvas = document.getElementById(canvasId);
   if (!canvas) return null;
   const { ctx, w, h } = setupCanvas(canvas);
   const theme = getThemeColors();
-  const pad = { l: 46, r: 16, t: 16, b: 28 };
+  const pad = { l: 56, r: 16, t: 16, b: 40 };
   const pw = w - pad.l - pad.r;
   const ph = h - pad.t - pad.b;
 
@@ -1427,14 +1476,17 @@ function drawLinePlot(canvasId, xData, seriesList, xMin, xMax, yRangeFixed, hove
       }
     }
     if (!isFinite(yMin) || yMin === yMax) { yMin = -1; yMax = 1; }
-    const margin = (yMax - yMin) * 0.12 || 0.2;
+    const margin = (yMax - yMin) * 0.14 || 0.2;
     yMin -= margin;
     yMax += margin;
   }
 
+  const xSpan = xMax - xMin;
+  const ySpan = yMax - yMin;
+
   ctx.strokeStyle = theme.grid;
   ctx.lineWidth = 1;
-  ctx.font = '11px IBM Plex Mono, monospace';
+  ctx.font = '10.5px IBM Plex Mono, monospace';
   ctx.fillStyle = theme.muted;
 
   for (let i = 0; i <= 4; i++) {
@@ -1443,9 +1495,9 @@ function drawLinePlot(canvasId, xData, seriesList, xMin, xMax, yRangeFixed, hove
     ctx.moveTo(pad.l, gy);
     ctx.lineTo(pad.l + pw, gy);
     ctx.stroke();
-    const val = yMax - ((yMax - yMin) * i) / 4;
+    const val = yMax - (ySpan * i) / 4;
     ctx.textAlign = 'right';
-    ctx.fillText(val.toFixed(1), pad.l - 6, gy + 4);
+    ctx.fillText(formatTick(val, ySpan), pad.l - 6, gy + 4);
   }
   for (let i = 0; i <= 5; i++) {
     const gx = pad.l + (pw * i) / 5;
@@ -1453,10 +1505,22 @@ function drawLinePlot(canvasId, xData, seriesList, xMin, xMax, yRangeFixed, hove
     ctx.moveTo(gx, pad.t);
     ctx.lineTo(gx, pad.t + ph);
     ctx.stroke();
-    const val = xMin + ((xMax - xMin) * i) / 5;
+    const val = xMin + (xSpan * i) / 5;
     ctx.textAlign = 'center';
-    ctx.fillText(val >= 10 ? val.toFixed(0) : val.toFixed(2), gx, pad.t + ph + 16);
+    ctx.fillText(formatTick(val, xSpan), gx, pad.t + ph + 15);
   }
+
+  ctx.font = '11px Plus Jakarta Sans, sans-serif';
+  ctx.fillStyle = theme.muted;
+  ctx.textAlign = 'center';
+  ctx.fillText(xLabel, pad.l + pw / 2, h - 6);
+
+  ctx.save();
+  ctx.translate(14, pad.t + ph / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.textAlign = 'center';
+  ctx.fillText(yLabel, 0, 0);
+  ctx.restore();
 
   ctx.save();
   ctx.beginPath();
@@ -1464,17 +1528,18 @@ function drawLinePlot(canvasId, xData, seriesList, xMin, xMax, yRangeFixed, hove
   ctx.clip();
 
   for (const s of seriesList) {
+    const sx = s.x || xData;
     ctx.strokeStyle = s.color;
     ctx.lineWidth = s.width || 1.6;
     ctx.globalAlpha = s.alpha || 1;
     ctx.beginPath();
     let started = false;
-    const step = Math.max(1, Math.floor(xData.length / 1800));
-    for (let i = 0; i < xData.length; i += step) {
-      const xv = xData[i];
+    const step = Math.max(1, Math.floor(sx.length / 1800));
+    for (let i = 0; i < sx.length; i += step) {
+      const xv = sx[i];
       if (xv < xMin || xv > xMax) continue;
-      const px = pad.l + ((xv - xMin) / (xMax - xMin || 1)) * pw;
-      const py = pad.t + ((yMax - s.y[i]) / (yMax - yMin || 1)) * ph;
+      const px = pad.l + ((xv - xMin) / (xSpan || 1)) * pw;
+      const py = pad.t + ((yMax - s.y[i]) / (ySpan || 1)) * ph;
       if (!started) { ctx.moveTo(px, py); started = true; }
       else ctx.lineTo(px, py);
     }
@@ -1483,17 +1548,21 @@ function drawLinePlot(canvasId, xData, seriesList, xMin, xMax, yRangeFixed, hove
   ctx.restore();
   ctx.globalAlpha = 1;
 
+  if (seriesList.length > 1) {
+    drawLegendBox(ctx, seriesList, pad.l + pw - 6, pad.t + 6, theme);
+  }
+
   if (hoverPos && hoverPos.x >= pad.l && hoverPos.x <= pad.l + pw) {
-    const targetX = xMin + ((hoverPos.x - pad.l) / pw) * (xMax - xMin);
+    const targetX = xMin + ((hoverPos.x - pad.l) / pw) * xSpan;
     let bestIdx = 0;
     let bestDist = Infinity;
     for (let i = 0; i < xData.length; i++) {
       const d = Math.abs(xData[i] - targetX);
       if (d < bestDist) { bestDist = d; bestIdx = i; }
     }
-    const px = pad.l + ((xData[bestIdx] - xMin) / (xMax - xMin || 1)) * pw;
+    const px = pad.l + ((xData[bestIdx] - xMin) / (xSpan || 1)) * pw;
     const primaryY = seriesList[0].y[bestIdx];
-    const py = pad.t + ((yMax - primaryY) / (yMax - yMin || 1)) * ph;
+    const py = pad.t + ((yMax - primaryY) / (ySpan || 1)) * ph;
 
     ctx.strokeStyle = '#ef4444';
     ctx.lineWidth = 1;
@@ -1519,7 +1588,7 @@ function drawHistogram() {
   if (!canvas) return;
   const { ctx, w, h } = setupCanvas(canvas);
   const theme = getThemeColors();
-  const pad = { l: 44, r: 16, t: 18, b: 30 };
+  const pad = { l: 54, r: 16, t: 18, b: 40 };
   const pw = w - pad.l - pad.r;
   const ph = h - pad.t - pad.b;
   ctx.fillStyle = theme.bg;
@@ -1530,7 +1599,8 @@ function drawHistogram() {
   const spread = Math.max(0.25, nStats.std * 3.6);
   const xMin = nStats.mean - spread;
   const xMax = nStats.mean + spread;
-  const binW = (xMax - xMin) / bins;
+  const xSpan = xMax - xMin;
+  const binW = xSpan / bins;
 
   const countsNoise = new Array(bins).fill(0);
   const countsUni = new Array(bins).fill(0);
@@ -1542,16 +1612,42 @@ function drawHistogram() {
   }
   const densNoise = countsNoise.map(c => c / (state.noise.length * binW));
   const densUni = countsUni.map(c => c / (state.uniformNoise.length * binW));
-  const maxD = Math.max(...densNoise, ...densUni, 0.5) * 1.15;
+  const maxD = Math.max(...densNoise, ...densUni, 0.5) * 1.18;
 
   ctx.strokeStyle = theme.grid;
+  ctx.font = '10.5px IBM Plex Mono, monospace';
+  ctx.fillStyle = theme.muted;
+
   for (let i = 0; i <= 4; i++) {
     const gy = pad.t + (ph * i) / 4;
     ctx.beginPath();
     ctx.moveTo(pad.l, gy);
     ctx.lineTo(pad.l + pw, gy);
     ctx.stroke();
+    const yv = maxD - (maxD * i) / 4;
+    ctx.textAlign = 'right';
+    ctx.fillText(yv.toFixed(2), pad.l - 6, gy + 4);
   }
+  for (let i = 0; i <= 4; i++) {
+    const gx = pad.l + (pw * i) / 4;
+    ctx.beginPath();
+    ctx.moveTo(gx, pad.t);
+    ctx.lineTo(gx, pad.t + ph);
+    ctx.stroke();
+    const xv = xMin + (xSpan * i) / 4;
+    ctx.textAlign = 'center';
+    ctx.fillText(xv.toFixed(2), gx, pad.t + ph + 15);
+  }
+
+  ctx.font = '11px Plus Jakarta Sans, sans-serif';
+  ctx.fillStyle = theme.muted;
+  ctx.textAlign = 'center';
+  ctx.fillText('Amplituda qiymati', pad.l + pw / 2, h - 6);
+  ctx.save();
+  ctx.translate(14, pad.t + ph / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Ehtimollik zichligi', 0, 0);
+  ctx.restore();
 
   const barPxW = pw / bins;
   for (let i = 0; i < bins; i++) {
@@ -1570,7 +1666,7 @@ function drawHistogram() {
   ctx.lineWidth = 2;
   ctx.beginPath();
   for (let i = 0; i <= 120; i++) {
-    const xv = xMin + ((xMax - xMin) * i) / 120;
+    const xv = xMin + (xSpan * i) / 120;
     const pdf = (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((xv - nStats.mean) / sigma, 2));
     const px = pad.l + (i / 120) * pw;
     const py = pad.t + ph - (pdf / maxD) * ph;
@@ -1579,13 +1675,17 @@ function drawHistogram() {
   }
   ctx.stroke();
 
-  ctx.font = '11px Plus Jakarta Sans, sans-serif';
-  ctx.fillStyle = theme.accent;
-  ctx.fillText('■ Shovqin', pad.l + 8, pad.t + 12);
-  ctx.fillStyle = theme.secondary;
-  ctx.fillText('■ rand (Tekis)', pad.l + 78, pad.t + 12);
-  ctx.fillStyle = '#ef4444';
-  ctx.fillText('— Gauss PDF', pad.l + 168, pad.t + 12);
+  drawLegendBox(
+    ctx,
+    [
+      { label: 'Shovqin (joriy)', color: theme.accent },
+      { label: 'rand (Tekis)', color: theme.secondary },
+      { label: 'Gauss PDF', color: '#ef4444' }
+    ],
+    pad.l + pw - 6,
+    pad.t + 6,
+    theme
+  );
 }
 
 function plasmaColor(t) {
@@ -1601,7 +1701,7 @@ function drawSpectrogram() {
   if (!canvas || !state.specMatrix.length) return;
   const { ctx, w, h } = setupCanvas(canvas);
   const theme = getThemeColors();
-  const pad = { l: 50, r: 20, t: 16, b: 30 };
+  const pad = { l: 58, r: 74, t: 16, b: 40 };
   const pw = w - pad.l - pad.r;
   const ph = h - pad.t - pad.b;
 
@@ -1630,18 +1730,46 @@ function drawSpectrogram() {
   }
 
   ctx.fillStyle = theme.muted;
-  ctx.font = '11px IBM Plex Mono, monospace';
+  ctx.font = '10.5px IBM Plex Mono, monospace';
   ctx.textAlign = 'right';
   for (let i = 0; i <= 4; i++) {
     const f = (freqLimit * i) / 4;
     const y = pad.t + ph - (ph * i) / 4;
-    ctx.fillText(f.toFixed(0) + 'Hz', pad.l - 6, y + 4);
+    ctx.fillText(f.toFixed(0), pad.l - 6, y + 4);
   }
   ctx.textAlign = 'center';
   for (let i = 0; i <= 4; i++) {
     const tv = (state.t[state.t.length - 1] * i) / 4;
     const x = pad.l + (pw * i) / 4;
-    ctx.fillText(tv.toFixed(2) + 's', x, pad.t + ph + 16);
+    ctx.fillText(tv.toFixed(2), x, pad.t + ph + 15);
+  }
+
+  ctx.font = '11px Plus Jakarta Sans, sans-serif';
+  ctx.fillStyle = theme.muted;
+  ctx.textAlign = 'center';
+  ctx.fillText('Vaqt (s)', pad.l + pw / 2, h - 6);
+  ctx.save();
+  ctx.translate(15, pad.t + ph / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Chastota (Hz)', 0, 0);
+  ctx.restore();
+
+  const cbX = pad.l + pw + 14;
+  const cbW = 14;
+  for (let py = 0; py < ph; py++) {
+    const t = 1 - py / ph;
+    ctx.fillStyle = plasmaColor(t);
+    ctx.fillRect(cbX, pad.t + py, cbW, 1.5);
+  }
+  ctx.strokeStyle = theme.border;
+  ctx.strokeRect(cbX, pad.t, cbW, ph);
+  ctx.font = '10px IBM Plex Mono, monospace';
+  ctx.fillStyle = theme.muted;
+  ctx.textAlign = 'left';
+  for (let i = 0; i <= 4; i++) {
+    const db = maxDb - ((maxDb - minDb) * i) / 4;
+    const y = pad.t + (ph * i) / 4;
+    ctx.fillText(db.toFixed(0) + 'dB', cbX + cbW + 5, y + 4);
   }
 }
 
@@ -1650,15 +1778,37 @@ function renderAllCanvases() {
   const zoom = parseFloat(document.getElementById('zoomSelect').value);
   const tMax = (state.t[state.t.length - 1] || 1) * zoom;
 
-  drawLinePlot('canvasClean', state.t, [{ y: state.clean, color: theme.accent, width: 1.8 }], 0, tMax, null, null);
-  drawLinePlot('canvasNoise', state.t, [{ y: state.noise, color: theme.secondary, width: 1.25 }], 0, tMax, null, null);
+  drawLinePlot(
+    'canvasClean',
+    state.t,
+    [{ y: state.clean, color: theme.accent, width: 1.8, label: 'Asl signal' }],
+    'Vaqt (s)',
+    'Amplituda',
+    0,
+    tMax,
+    null,
+    null
+  );
+  drawLinePlot(
+    'canvasNoise',
+    state.t,
+    [{ y: state.noise, color: theme.secondary, width: 1.25, label: 'Shovqin' }],
+    'Vaqt (s)',
+    'Amplituda',
+    0,
+    tMax,
+    null,
+    null
+  );
   drawLinePlot(
     'canvasNoisy',
     state.t,
     [
-      { y: state.noisy, color: theme.violet, width: 1.5 },
-      { y: state.clean, color: theme.accent, width: 1.0, alpha: 0.38 }
+      { y: state.noisy, color: theme.violet, width: 1.5, label: 'Shovqinli' },
+      { y: state.clean, color: theme.accent, width: 1.1, alpha: 0.45, label: 'Asl signal' }
     ],
+    'Vaqt (s)',
+    'Amplituda',
     0,
     tMax,
     null,
@@ -1668,9 +1818,11 @@ function renderAllCanvases() {
     'canvasSpectrum',
     state.fftFreqs,
     [
-      { y: state.noisySpecDb, color: theme.emerald, width: 1.35 },
-      { y: state.cleanSpecDb, color: theme.accent, width: 1.0, alpha: 0.4 }
+      { x: state.fftFreqs, y: state.noisySpecDb, color: theme.emerald, width: 1.35, label: 'FFT (dB)' },
+      { x: state.psdFreqs, y: state.noisyPsdDb, color: theme.secondary, width: 1.6, alpha: 0.9, label: 'Welch PSD' }
     ],
+    'Chastota (Hz)',
+    'Quvvat (dB)',
     0,
     state.fs / 2,
     [-75, 5],
@@ -1682,9 +1834,11 @@ function renderAllCanvases() {
     'canvasCorr',
     state.autocorrLags,
     [
-      { y: state.noisyCorr, color: theme.violet, width: 1.35 },
-      { y: state.noiseCorr, color: theme.emerald, width: 1.45, alpha: 0.85 }
+      { y: state.noisyCorr, color: theme.violet, width: 1.35, label: 'Shovqinli' },
+      { y: state.noiseCorr, color: theme.emerald, width: 1.45, alpha: 0.88, label: 'Shovqin' }
     ],
+    'Kechikish (lag)',
+    'Rx(tau)',
     state.autocorrLags[0],
     state.autocorrLags[state.autocorrLags.length - 1],
     [-1.05, 1.05],
@@ -1699,7 +1853,7 @@ function bindHoverInspector(canvasId, readoutId, getArgsFn, formatFn) {
     const rect = canvas.getBoundingClientRect();
     const pos = { x: e.clientX - rect.left, y: e.clientY - rect.top };
     const args = getArgsFn();
-    const hit = drawLinePlot(canvasId, args.x, args.series, args.xMin, args.xMax, args.yRange, pos);
+    const hit = drawLinePlot(canvasId, args.x, args.series, args.xLabel, args.yLabel, args.xMin, args.xMax, args.yRange, pos);
     if (hit) document.getElementById(readoutId).textContent = formatFn(hit);
   });
   canvas.addEventListener('mouseleave', () => {
@@ -1738,6 +1892,7 @@ function populateVariants() {
     sel.appendChild(opt);
 
     const chip = document.createElement('button');
+    chip.type = 'button';
     chip.className = 'var-tile';
     chip.id = `varChip_${i}`;
     chip.innerHTML = `Var #${i}<span>F = ${VARIANTS[i]} Hz</span>`;
@@ -1752,6 +1907,7 @@ function populateVariants() {
 function applyVariant(val) {
   document.getElementById('variantSelect').value = val;
   document.querySelectorAll('.var-tile').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.preset-row .btn').forEach(b => b.classList.remove('btn-active'));
   if (val === 'custom') {
     document.getElementById('variantBadge').textContent = 'Asosiy';
     document.getElementById('freqSlider').value = 50;
@@ -1770,11 +1926,14 @@ function onFreqChange(val) {
   document.getElementById('variantSelect').value = 'custom';
   document.getElementById('variantBadge').textContent = `${val} Hz`;
   document.querySelectorAll('.var-tile').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.preset-row .btn').forEach(b => b.classList.remove('btn-active'));
   updateSimulation();
 }
 
 function loadPreset(freq, waveform, noiseType, noiseAmp, btn) {
   document.querySelectorAll('.preset-row .btn').forEach(b => b.classList.remove('btn-active'));
+  document.querySelectorAll('.var-tile').forEach(c => c.classList.remove('active'));
+  document.getElementById('variantSelect').value = 'custom';
   if (btn) btn.classList.add('btn-active');
   clearUploadedSignal(true);
   document.getElementById('freqSlider').value = freq;
@@ -1796,7 +1955,13 @@ function clearUploadedSignal(silent) {
   document.getElementById('uploadedBanner').classList.remove('visible');
   document.getElementById('waveformField').style.display = 'block';
   document.getElementById('freqField').style.display = 'block';
-  if (!silent) updateSimulation();
+  if (!silent) {
+    const varVal = document.getElementById('variantSelect').value;
+    document.getElementById('variantBadge').textContent = varVal === 'custom'
+      ? document.getElementById('freqSlider').value + ' Hz'
+      : `#${varVal} (${VARIANTS[varVal]} Hz)`;
+    updateSimulation();
+  }
 }
 
 document.getElementById('signalFileInput').addEventListener('change', async e => {
@@ -1849,20 +2014,31 @@ document.getElementById('signalFileInput').addEventListener('change', async e =>
 });
 
 function playAudio(mode) {
+  if (state.activeAudioCtx) {
+    state.activeAudioCtx.close().catch(() => {});
+    state.activeAudioCtx = null;
+  }
   const srcArr = mode === 'clean' ? state.clean : state.noisy;
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  state.activeAudioCtx = audioCtx;
   const outRate = Math.max(8000, Math.min(44100, state.fs < 2000 ? 8000 : state.fs));
   const len = Math.floor(outRate * 1.2);
   const buffer = audioCtx.createBuffer(1, len, outRate);
   const data = buffer.getChannelData(0);
   const pitchShift = state.fs < 2000 && !state.uploadedClean ? 8 : 1;
   for (let i = 0; i < len; i++) {
-    const idx = Math.floor((i * pitchShift * (srcArr.length / len))) % srcArr.length;
+    const idx = Math.floor(i * pitchShift * (srcArr.length / len)) % srcArr.length;
     data[i] = Math.max(-1, Math.min(1, srcArr[idx] * 0.45));
   }
   const source = audioCtx.createBufferSource();
   source.buffer = buffer;
   source.connect(audioCtx.destination);
+  source.onended = () => {
+    if (state.activeAudioCtx === audioCtx) {
+      audioCtx.close().catch(() => {});
+      state.activeAudioCtx = null;
+    }
+  };
   source.start();
 }
 
@@ -1906,16 +2082,23 @@ function downloadAllChartsPng() {
   const c2 = document.getElementById('canvasNoise');
   const c3 = document.getElementById('canvasNoisy');
   const c4 = document.getElementById('canvasSpectrum');
+  const theme = getThemeColors();
   const out = document.createElement('canvas');
-  out.width = c1.width * 2 + 40;
-  out.height = c1.height * 2 + 80;
+  out.width = c1.width * 2 + 48;
+  out.height = c1.height * 2 + 120;
   const ctx = out.getContext('2d');
-  ctx.fillStyle = getThemeColors().bg;
+  ctx.fillStyle = theme.surface;
   ctx.fillRect(0, 0, out.width, out.height);
-  ctx.drawImage(c1, 10, 20);
-  ctx.drawImage(c2, c1.width + 30, 20);
-  ctx.drawImage(c3, 10, c1.height + 50);
-  ctx.drawImage(c4, c1.width + 30, c1.height + 50);
+  ctx.fillStyle = theme.tx;
+  ctx.font = 'bold 24px Space Grotesk, sans-serif';
+  ctx.fillText('Asl Signal', 16, 30);
+  ctx.fillText('Tasodifiy Shovqin', c1.width + 32, 30);
+  ctx.fillText('Shovqinli Signal', 16, c1.height + 78);
+  ctx.fillText('Quvvat Spektri (dB)', c1.width + 32, c1.height + 78);
+  ctx.drawImage(c1, 16, 42);
+  ctx.drawImage(c2, c1.width + 32, 42);
+  ctx.drawImage(c3, 16, c1.height + 90);
+  ctx.drawImage(c4, c1.width + 32, c1.height + 90);
   out.toBlob(blob => triggerDownload(blob, '5_amaliy_hisobot_grafiklari.png'));
 }
 
@@ -1939,8 +2122,15 @@ function copyCurrentCode() {
 }
 
 function downloadCurrentPy() {
-  const name = state.currentCodeTab === 'main' ? 'main.py' : 'signal_analyzer.py';
-  triggerDownload(new Blob([PYTHON_SNIPPETS[state.currentCodeTab]], { type: 'text/x-python' }), name);
+  const names = {
+    main: 'main.py',
+    analyzer: 'signal_analyzer.py',
+    visualizer: 'visualizer.py'
+  };
+  triggerDownload(
+    new Blob([PYTHON_SNIPPETS[state.currentCodeTab]], { type: 'text/x-python' }),
+    names[state.currentCodeTab] || 'main.py'
+  );
 }
 
 function switchTab(id, btn) {
@@ -1959,8 +2149,10 @@ function setTheme(theme, btn) {
   renderAllCanvases();
 }
 
-function toggleFaq(header) {
-  header.parentElement.classList.toggle('active');
+function toggleFaq(btn) {
+  const card = btn.parentElement;
+  const isOpen = card.classList.toggle('active');
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 }
 
 window.addEventListener('resize', renderAllCanvases);
@@ -1976,7 +2168,15 @@ window.addEventListener('DOMContentLoaded', () => {
     () => {
       const z = parseFloat(document.getElementById('zoomSelect').value);
       const theme = getThemeColors();
-      return { x: state.t, series: [{ y: state.clean, color: theme.accent }], xMin: 0, xMax: (state.t[state.t.length - 1] || 1) * z, yRange: null };
+      return {
+        x: state.t,
+        series: [{ y: state.clean, color: theme.accent }],
+        xLabel: 'Vaqt (s)',
+        yLabel: 'Amplituda',
+        xMin: 0,
+        xMax: (state.t[state.t.length - 1] || 1) * z,
+        yRange: null
+      };
     },
     hit => `t=${hit.x.toFixed(3)}s | A=${hit.y.toFixed(3)}`
   );
@@ -1986,7 +2186,15 @@ window.addEventListener('DOMContentLoaded', () => {
     () => {
       const z = parseFloat(document.getElementById('zoomSelect').value);
       const theme = getThemeColors();
-      return { x: state.t, series: [{ y: state.noise, color: theme.secondary }], xMin: 0, xMax: (state.t[state.t.length - 1] || 1) * z, yRange: null };
+      return {
+        x: state.t,
+        series: [{ y: state.noise, color: theme.secondary }],
+        xLabel: 'Vaqt (s)',
+        yLabel: 'Amplituda',
+        xMin: 0,
+        xMax: (state.t[state.t.length - 1] || 1) * z,
+        yRange: null
+      };
     },
     hit => `t=${hit.x.toFixed(3)}s | N=${hit.y.toFixed(3)}`
   );
@@ -1996,7 +2204,18 @@ window.addEventListener('DOMContentLoaded', () => {
     () => {
       const z = parseFloat(document.getElementById('zoomSelect').value);
       const theme = getThemeColors();
-      return { x: state.t, series: [{ y: state.noisy, color: theme.violet }], xMin: 0, xMax: (state.t[state.t.length - 1] || 1) * z, yRange: null };
+      return {
+        x: state.t,
+        series: [
+          { y: state.noisy, color: theme.violet, label: 'Shovqinli' },
+          { y: state.clean, color: theme.accent, alpha: 0.45, label: 'Asl signal' }
+        ],
+        xLabel: 'Vaqt (s)',
+        yLabel: 'Amplituda',
+        xMin: 0,
+        xMax: (state.t[state.t.length - 1] || 1) * z,
+        yRange: null
+      };
     },
     hit => `t=${hit.x.toFixed(3)}s | S+N=${hit.y.toFixed(3)}`
   );
@@ -2005,7 +2224,18 @@ window.addEventListener('DOMContentLoaded', () => {
     'readoutSpectrum',
     () => {
       const theme = getThemeColors();
-      return { x: state.fftFreqs, series: [{ y: state.noisySpecDb, color: theme.emerald }], xMin: 0, xMax: state.fs / 2, yRange: [-75, 5] };
+      return {
+        x: state.fftFreqs,
+        series: [
+          { x: state.fftFreqs, y: state.noisySpecDb, color: theme.emerald, label: 'FFT (dB)' },
+          { x: state.psdFreqs, y: state.noisyPsdDb, color: theme.secondary, alpha: 0.9, label: 'Welch PSD' }
+        ],
+        xLabel: 'Chastota (Hz)',
+        yLabel: 'Quvvat (dB)',
+        xMin: 0,
+        xMax: state.fs / 2,
+        yRange: [-75, 5]
+      };
     },
     hit => `f=${hit.x.toFixed(1)}Hz | ${hit.y.toFixed(1)} dB`
   );
