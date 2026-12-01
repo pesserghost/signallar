@@ -1,0 +1,23 @@
+{
+  "variant": null,
+  "frequency_hz": 50.0,
+  "fs_hz": 1000.0,
+  "waveform": "sine",
+  "noise_type": "white",
+  "noise_amplitude": 0.3,
+  "statistics": {
+    "signal_mean": -1.6947260555716676e-16,
+    "signal_rms": 0.7067534927402191,
+    "noise_mean": -0.023274554063769763,
+    "noise_variance": 0.0924107330467312,
+    "noise_std": 0.3039913371244832,
+    "noisy_mean": -0.023274554063769933,
+    "noisy_variance": 0.5923630583285532,
+    "noisy_std": 0.7696512576021384,
+    "noisy_peak_to_peak": 3.431150455979961,
+    "snr_db": 7.30275142124376,
+    "dominant_freq_hz": 49.950049950049944,
+    "peak_spectrum_db": -0.06477558435249733,
+    "sample_count": 1001.0
+  }
+}

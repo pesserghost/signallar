@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DSP Studio | 5-Amaliy Mashg'ulot: Shovqin Tahlili</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --bg: #f3f5f4;
+  --surface: #ffffff;
+  --surface-alt: #f8faf9;
+  --border: #dce3df;
+  --tx: #111815;
+  --tx-muted: #5a6b63;
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-soft: #e6f7f5;
+  --secondary: #ea580c;
+  --violet: #0284c7;
+  --emerald: #10b981;
+  --radius-xl: 20px;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 10px rgba(17, 24, 21, 0.05);
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --plot-bg: #fbfdfc;
+  --plot-grid: #e4ebe7;
+}
+
+[data-theme="scope"] {
+  --bg: #080c0b;
+  --surface: #101715;
+  --surface-alt: #151e1b;
+  --border: #23322d;
+  --tx: #ecfdf5;
+  --tx-muted: #86a397;
+  --accent: #14b8a6;
+  --accent-hover: #2dd4bf;
+  --accent-soft: rgba(20, 184, 166, 0.14);
+  --secondary: #fb923c;
+  --violet: #38bdf8;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  --plot-bg: #070b0a;
+  --plot-grid: #192621;
+}
+
+[data-theme="amber"] {
+  --bg: #12100e;
+  --surface: #1b1815;
+  --surface-alt: #24201b;
+  --border: #352e27;
+  --tx: #faf7f2;
+  --tx-muted: #b0a396;
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --secondary: #38bdf8;
+  --violet: #34d399;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  --plot-bg: #100e0c;
+  --plot-grid: #2a241e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--tx);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+.topbar-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--violet) 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+}
+.brand-text h1 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.brand-text p {
+  font-size: 0.78rem;
+  color: var(--tx-muted);
+}
+
+.nav-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--tx-muted);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.18s ease;
+}
+.tab-btn:hover { color: var(--tx); }
+.tab-btn.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.theme-switch {
+  display: flex;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.theme-btn {
+  border: none;
+  background: transparent;
+  color: var(--tx-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.theme-btn.active {
+  background: var(--surface);
+  color: var(--tx);
+  box-shadow: var(--shadow);
+}
+
+.shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 22px 24px 48px;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.workbench {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+@media (max-width: 1024px) {
+  .workbench { grid-template-columns: 1fr; }
+}
+
+.dock {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 82px;
+}
+@media (max-width: 1024px) {
+  .dock { position: static; }
+}
+
+.dock-section-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--tx-muted);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dropzone {
+  border: 1.5px dashed var(--accent);
+  background: var(--accent-soft);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  display: block;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  margin-bottom: 16px;
+}
+.dropzone:hover { transform: translateY(-1px); }
+.dropzone input[type="file"] { display: none; }
+.dropzone i { font-size: 1.3rem; color: var(--accent); margin-bottom: 5px; display: block; }
+.dropzone strong { font-size: 0.86rem; display: block; }
+.dropzone span { font-size: 0.74rem; color: var(--tx-muted); }
+
+.preset-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--tx);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-decoration: none;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff !important;
+}
+.btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.field { margin-bottom: 14px; }
+.field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+select {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--tx);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  outline: none;
+}
+select:focus { border-color: var(--accent); }
+input[type="range"] {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  outline: none;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 16px 0;
+}
+
+.status-banner {
+  display: none;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  font-size: 0.8rem;
+  margin-bottom: 14px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.status-banner.visible { display: flex; }
+
+.stage { display: flex; flex-direction: column; gap: 18px; }
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+@media (max-width: 780px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+}
+.kpi-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kpi-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--tx-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.kpi-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 1.24rem;
+  font-weight: 600;
+}
+
+.scope-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 780px) {
+  .scope-grid { grid-template-columns: 1fr; }
+}
+.scope-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.scope-card.full { grid-column: 1 / -1; }
+.scope-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+.scope-title {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.scope-readout {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--tx-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.scope-canvas {
+  width: 100%;
+  height: 220px;
+  display: block;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--plot-bg);
+  cursor: crosshair;
+}
+.scope-card.full .scope-canvas { height: 260px; }
+
+.panel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 1.14rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.panel-title i { color: var(--accent); }
+
+.table-wrap { overflow-x: auto; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.data-table th, .data-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.data-table th {
+  color: var(--tx-muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--surface-alt);
+}
+.data-table td.mono { font-family: var(--font-mono); font-weight: 500; }
+
+.variants-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+}
+.var-tile {
+  padding: 11px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+  color: var(--tx);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.16s ease;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.var-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+.var-tile.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.var-tile span { display: block; font-size: 0.74rem; opacity: 0.85; font-family: var(--font-sans); font-weight: 500; margin-top: 2px; }
+
+.code-shell {
+  background: #0b1110;
+  color: #e2f1ec;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  border: 1px solid #1f2e29;
+  max-height: 460px;
+}
+
+.theory-split {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .theory-split { grid-template-columns: 1fr; }
+}
+.formula-pill {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  margin: 14px 0;
+}
+.faq-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+.faq-q {
+  padding: 14px 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  user-select: none;
+}
+.faq-q:hover { color: var(--accent); }
+.faq-q i { transition: transform 0.25s ease; flex-shrink: 0; }
+.faq-card.active .faq-q i { transform: rotate(180deg); }
+.faq-a {
+  padding: 0 16px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  background: var(--surface);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--tx-muted);
+}
+.faq-card.active .faq-a {
+  padding: 14px 16px;
+  max-height: 450px;
+  border-top: 1px solid var(--border);
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--tx-muted);
+  background: var(--surface);
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark"><i class="fa-solid fa-waveform-lines fa-wave-square"></i></div>
+      <div class="brand-text">
+        <h1>DSP Studio &bull; 5-Amaliy Mashg'ulot</h1>
+        <p>Shovqin va tasodifiy jarayonlarni spektral tahlil qilish</p>
+      </div>
+    </div>
+
+    <nav class="nav-pills">
+      <button class="tab-btn active" onclick="switchTab('tabLab', this)"><i class="fa-solid fa-sliders"></i> Laboratoriya</button>
+      <button class="tab-btn" onclick="switchTab('tabStats', this)"><i class="fa-solid fa-chart-column"></i> Statistika &amp; Spektrogramma</button>
+      <button class="tab-btn" onclick="switchTab('tabCode', this)"><i class="fa-brands fa-python"></i> Variantlar &amp; Python</button>
+      <button class="tab-btn" onclick="switchTab('tabTheory', this)"><i class="fa-solid fa-book"></i> Nazariya &amp; Savollar</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="theme-switch">
+        <button class="theme-btn active" onclick="setTheme('light', this)">Laboratoriya</button>
+        <button class="theme-btn" onclick="setTheme('scope', this)">Ossillograf</button>
+        <button class="theme-btn" onclick="setTheme('amber', this)">Amber</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div id="tabLab" class="tab-panel active">
+    <div class="workbench">
+      <aside class="dock">
+        <div class="dock-section-title">
+          <span>Signal Manbasi</span>
+          <button class="btn" style="padding:4px 9px; font-size:0.75rem;" onclick="regenerateNoise()"><i class="fa-solid fa-dice"></i> Yangi shovqin</button>
+        </div>
+
+        <label class="dropzone">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <strong>O'z faylingizni yuklang</strong>
+          <span>WAV, MP3, OGG, CSV yoki TXT</span>
+          <input type="file" id="signalFileInput" accept=".csv,.txt,.wav,.mp3,.ogg,.m4a,audio/*,text/csv,text/plain">
+        </label>
+
+        <div id="uploadedBanner" class="status-banner">
+          <span><i class="fa-solid fa-circle-check"></i> <strong id="uploadedFileName">fayl</strong></span>
+          <button class="btn" style="padding:3px 8px; font-size:0.74rem;" onclick="clearUploadedSignal()">Tozalash</button>
+        </div>
+
+        <div class="preset-row">
+          <button class="btn btn-active" onclick="loadPreset(50, 'sine', 'white', 0.3, this)">50 Hz Asosiy</button>
+          <button class="btn" onclick="loadPreset(10, 'sine', 'white', 0.3, this)">10 Hz (Var 1)</button>
+          <button class="btn" onclick="loadPreset(25, 'sine', 'pink', 0.35, this)">25 Hz + Pink</button>
+          <button class="btn" onclick="loadPreset(30, 'multitone', 'impulse', 0.25, this)">Multi + Impuls</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field">
+          <div class="field-head"><span>Topshiriq varianti</span><span class="mono-tag" id="variantBadge">Asosiy</span></div>
+          <select id="variantSelect" onchange="applyVariant(this.value)">
+            <option value="custom">Asosiy topshiriq (F = 50 Hz)</option>
+          </select>
+        </div>
+
+        <div class="field" id="waveformField">
+          <div class="field-head"><span>Signal shakli</span></div>
+          <select id="waveformSelect" onchange="updateSimulation()">
+            <option value="sine">Sinus: sin(2πFt)</option>
+            <option value="cosine">Kosinus: cos(2πFt)</option>
+            <option value="square">Kvadrat (Square)</option>
+            <option value="sawtooth">Arrasimon (Sawtooth)</option>
+            <option value="multitone">Ko'p garmonikali</option>
+          </select>
+        </div>
+
+        <div class="field" id="freqField">
+          <div class="field-head"><span>Chastota (F)</span><span class="mono-tag" id="freqLabel">50 Hz</span></div>
+          <input type="range" id="freqSlider" min="5" max="200" step="5" value="50" oninput="onFreqChange(this.value)">
+        </div>
+
+        <div class="field">
+          <div class="field-head"><span>Shovqin modeli</span></div>
+          <select id="noiseTypeSelect" onchange="updateSimulation()">
+            <option value="white">Oq / Gauss shovqini (randn)</option>
+            <option value="uniform">Tekis taqsimot (rand)</option>
+            <option value="pink">Pushti shovqin (1/f Pink)</option>
+            <option value="brown">Jigarrang shovqin (1/f² Brown)</option>
+            <option value="impulse">Impulsiv shovqin</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="field-head"><span>Shovqin amplitudasi (σ)</span><span class="mono-tag" id="noiseAmpLabel">0.30</span></div>
+          <input type="range" id="noiseAmpSlider" min="0" max="1.5" step="0.05" value="0.3" oninput="updateSimulation()">
+        </div>
+
+        <div class="field">
+          <div class="field-head"><span>Vaqt masshtabi</span></div>
+          <select id="zoomSelect" onchange="renderAllCanvases()">
+            <option value="1.0">To'liq (0 – 100%)</option>
+            <option value="0.5">Yarim (0 – 50%)</option>
+            <option value="0.25" selected>Yaqin (0 – 25%)</option>
+            <option value="0.1">Detal (0 – 10%)</option>
+          </select>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="preset-row" style="margin-bottom:8px;">
+          <button class="btn" onclick="playAudio('clean')"><i class="fa-solid fa-play"></i> Asl audio</button>
+          <button class="btn btn-accent" onclick="playAudio('noisy')"><i class="fa-solid fa-volume-high"></i> Shovqinli</button>
+        </div>
+        <div class="preset-row" style="margin-bottom:8px;">
+          <button class="btn" onclick="downloadAllChartsPng()"><i class="fa-solid fa-image"></i> PNG saqlash</button>
+          <button class="btn" onclick="downloadCsv()"><i class="fa-solid fa-file-csv"></i> CSV saqlash</button>
+        </div>
+        <button class="btn" style="width:100%;" onclick="downloadWav()"><i class="fa-solid fa-download"></i> Shovqinli WAV yuklash</button>
+      </aside>
+
+      <section class="stage">
+        <div class="kpi-strip">
+          <div class="kpi-pill">
+            <span class="kpi-label"><span class="kpi-dot"></span> Asosiy Chastota</span>
+            <span class="kpi-val" id="metricPeakFreq">50.0 Hz</span>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label"><span class="kpi-dot" style="background:var(--emerald);"></span> SNR Nisbati</span>
+            <span class="kpi-val" id="metricSnr">0.00 dB</span>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label"><span class="kpi-dot" style="background:var(--secondary);"></span> Shovqin Std (σ)</span>
+            <span class="kpi-val" id="metricNoiseStd">0.3000</span>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label"><span class="kpi-dot" style="background:var(--violet);"></span> Hisoblash</span>
+            <span class="kpi-val" id="metricSpeed">1001 • 1 ms</span>
+          </div>
+        </div>
+
+        <div class="scope-grid">
+          <div class="scope-card">
+            <div class="scope-head">
+              <span class="scope-title"><i class="fa-solid fa-wave-square" style="color:var(--accent);"></i> Asl Signal</span>
+              <span class="scope-readout" id="readoutClean">Kursorni suring</span>
+            </div>
+            <canvas id="canvasClean" class="scope-canvas"></canvas>
+          </div>
+
+          <div class="scope-card">
+            <div class="scope-head">
+              <span class="scope-title"><i class="fa-solid fa-braille" style="color:var(--secondary);"></i> Tasodifiy Shovqin</span>
+              <span class="scope-readout" id="readoutNoise">Kursorni suring</span>
+            </div>
+            <canvas id="canvasNoise" class="scope-canvas"></canvas>
+          </div>
+
+          <div class="scope-card">
+            <div class="scope-head">
+              <span class="scope-title"><i class="fa-solid fa-bolt" style="color:var(--violet);"></i> Shovqinli Signal</span>
+              <span class="scope-readout" id="readoutNoisy">Kursorni suring</span>
+            </div>
+            <canvas id="canvasNoisy" class="scope-canvas"></canvas>
+          </div>
+
+          <div class="scope-card">
+            <div class="scope-head">
+              <span class="scope-title"><i class="fa-solid fa-chart-area" style="color:var(--emerald);"></i> Quvvat Spektri (dB)</span>
+              <span class="scope-readout" id="readoutSpectrum">Kursorni suring</span>
+            </div>
+            <canvas id="canvasSpectrum" class="scope-canvas"></canvas>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="tabStats" class="tab-panel">
+    <div class="panel-card">
+      <div class="panel-head">
+        <div class="panel-title"><i class="fa-solid fa-table"></i> Statistik Ko'rsatkichlar Jadvali</div>
+        <span style="font-size:0.84rem; color:var(--tx-muted);">E[X(t)], Dispersiya σ², Standart og'ish σ, RMS va Peak-to-Peak</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Komponent</th>
+              <th>O'rtacha qiymat (mean)</th>
+              <th>Dispersiya (var)</th>
+              <th>Standart og'ish (std)</th>
+              <th>RMS</th>
+              <th>Peak-to-Peak</th>
+            </tr>
+          </thead>
+          <tbody id="statsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="scope-grid">
+      <div class="scope-card">
+        <div class="scope-head">
+          <span class="scope-title"><i class="fa-solid fa-chart-column" style="color:var(--accent);"></i> Gistogramma (randn vs rand)</span>
+          <span class="scope-readout" id="readoutHist">32 ta interval</span>
+        </div>
+        <canvas id="canvasHist" class="scope-canvas"></canvas>
+      </div>
+
+      <div class="scope-card">
+        <div class="scope-head">
+          <span class="scope-title"><i class="fa-solid fa-diagram-project" style="color:var(--emerald);"></i> Avtokorrelyatsiya Rx(τ)</span>
+          <span class="scope-readout" id="readoutCorr">Lag [-150..150]</span>
+        </div>
+        <canvas id="canvasCorr" class="scope-canvas"></canvas>
+      </div>
+
+      <div class="scope-card full">
+        <div class="scope-head">
+          <span class="scope-title"><i class="fa-solid fa-fire" style="color:var(--secondary);"></i> Vaqt-Chastota Spektrogrammasi (Time-Frequency)</span>
+          <span class="scope-readout" id="readoutSpectrogram">STFT (Hann oynasi, dB)</span>
+        </div>
+        <canvas id="canvasSpectrogram" class="scope-canvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div id="tabCode" class="tab-panel">
+    <div class="panel-card">
+      <div class="panel-head">
+        <div class="panel-title"><i class="fa-solid fa-grid-2 fa-table-cells"></i> 20 ta Topshiriq Varianti</div>
+        <span style="font-size:0.84rem; color:var(--tx-muted);">Variantni bosing — laboratoriya darhol yangilanadi</span>
+      </div>
+      <div class="variants-matrix" id="variantsGrid"></div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-head">
+        <div class="panel-title"><i class="fa-brands fa-python"></i> Izohsiz Professional Python Kodi</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-active" onclick="showCodeTab('main', this)">main.py</button>
+          <button class="btn" onclick="showCodeTab('analyzer', this)">signal_analyzer.py</button>
+          <button class="btn" onclick="copyCurrentCode()"><i class="fa-regular fa-copy"></i> Nusxalash</button>
+          <button class="btn btn-accent" onclick="downloadCurrentPy()"><i class="fa-solid fa-download"></i> .py yuklab olish</button>
+        </div>
+      </div>
+      <pre class="code-shell" id="pythonCodeBox"></pre>
+    </div>
+  </div>
+
+  <div id="tabTheory" class="tab-panel">
+    <div class="theory-split">
+      <div class="panel-card">
+        <div class="panel-head">
+          <div class="panel-title"><i class="fa-solid fa-book-open"></i> Nazariy Ma'lumotlar</div>
+        </div>
+        <p style="font-size:0.93rem;"><strong>Tasodifiy jarayon</strong> — vaqt yoki fazoviy koordinata bo‘yicha o‘zgaradigan tasodifiy kattaliklar majmuasidir. Elektr zanjirdagi termik shovqin, aloqa kanalidagi interferensiya va atmosfera tebranishlari bunga misol bo‘ladi.</p>
+        <div class="formula-pill">X(t) = { x₁(t), x₂(t), ..., xₙ(t) } &nbsp;|&nbsp; E[X(t)] = const, Rₓ(t₁, t₂) = Rₓ(τ)</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Shovqin turi</th>
+                <th>Xususiyati</th>
+                <th>Fizik manbasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Oq shovqin</strong></td>
+                <td>Sₓ(f) = const (barcha chastotalarda bir xil quvvat)</td>
+                <td>Termik shovqin</td>
+              </tr>
+              <tr>
+                <td><strong>Gauss shovqini</strong></td>
+                <td>Normal (Gauss) taqsimotiga bo‘ysunadi</td>
+                <td>Shot-noise (elektron/foton oqimi)</td>
+              </tr>
+              <tr>
+                <td><strong>Rangli shovqin</strong></td>
+                <td>Spektri chastotaga bog‘liq (Pink 1/f, Brown 1/f²)</td>
+                <td>Flicker noise (1/f)</td>
+              </tr>
+              <tr>
+                <td><strong>Impulsiv shovqin</strong></td>
+                <td>Yuqori amplitudali qisqa tasodifiy impulslar</td>
+                <td>Atmosfera va kosmik shovqinlar</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <div class="panel-title"><i class="fa-solid fa-circle-question"></i> Nazorat Savollari</div>
+        </div>
+
+        <div class="faq-card active">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>1. Shovqin nima va uni nima uchun tasodifiy jarayon sifatida tahlil qilish mumkin?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="faq-a">
+            <strong>Shovqin</strong> — foydali signalga tasodifiy qo‘shilib xalaqit beruvchi tebranishlardir. Aniq vaqtdagi qiymatini oldindan aytib bo‘lmagani, ammo statistik xossalari (o‘rtacha qiymat, dispersiya, spektral quvvat zichligi) barqaror qonuniyatga bo‘ysungani uchun tasodifiy jarayon X(t) sifatida tahlil qilinadi.
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>2. rand va randn funksiyalari qanday farqlanadi?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="faq-a">
+            <strong>rand</strong> (<code>np.random.rand</code>) — [0, 1] oralig‘ida <strong>tekis taqsimotli</strong> tasodifiy sonlar yaratadi.<br>
+            <strong>randn</strong> (<code>np.random.randn</code>) — o‘rtacha qiymati 0 va standart og‘ishi 1 bo‘lgan <strong>normal (Gauss)</strong> taqsimotli sonlar yaratadi.
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>3. O‘rtacha qiymat, dispersiya va standart og‘ish qanday hisoblanadi?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="faq-a">
+            MATLAB’da <code>mean()</code>, <code>var()</code>, <code>std()</code>; Python’da (NumPy) esa <code>np.mean()</code>, <code>np.var()</code> va <code>np.std()</code> funksiyalari yordamida hisoblanadi (σ = √σ²).
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>4. Gistogramma va avtokorrelyatsiya funksiyasi nimani aniqlaydi?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="faq-a">
+            <strong>Gistogramma</strong> qiymatlarning ehtimollik taqsimotini (Gauss yoki tekis), <strong>avtokorrelyatsiya Rₓ(τ)</strong> esa vaqt siljishlari orasidagi bog‘liqlikni ko‘rsatadi: oq shovqinda faqat τ = 0 da pik bo‘ladi, davriy signalda esa tebranish saqlanadi.
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>5. Signalga shovqin qo‘shish va SNR ni baholash qanday bajariladi?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="faq-a">
+            Additiv model: <code>noisy_signal = signal + noise</code>. Signal-shovqin nisbati esa desibelda <code>SNR = 10 * log10(mean(signal^2) / mean(noise^2))</code> formulasi bilan hisoblanadi.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  DSP Studio &bull; 5-Amaliy Mashg'ulot &bull; GitHub Pages uchun mustaqil statik veb-laboratoriya
+</footer>
+
+<script>
+const VARIANTS = {
+  1: 10, 2: 15, 3: 20, 4: 25, 5: 30,
+  6: 40, 7: 50, 8: 10, 9: 15, 10: 20,
+  11: 30, 12: 40, 13: 50, 14: 10, 15: 15,
+  16: 20, 17: 25, 18: 30, 19: 40, 20: 50
+};
+
+const PYTHON_SNIPPETS = {
+  main: `import numpy as np
+from signal_analyzer import VARIANT_FREQUENCIES, analyze_signal, export_csv
+from visualizer import generate_all_figures
+from pathlib import Path
+
+
+def run_task(variant: int | None = None, freq: float = 50.0, noise_amp: float = 0.3, noise_type: str = "white") -> None:
+    target_freq = VARIANT_FREQUENCIES[variant] if variant else freq
+    result = analyze_signal(
+        frequency=target_freq,
+        noise_amplitude=noise_amp,
+        noise_type=noise_type,
+        waveform="sine",
+        duration=1.0,
+        fs=1000.0,
+        seed=42,
+    )
+    out_dir = Path("natijalar")
+    generate_all_figures(result, out_dir)
+    export_csv(result, str(out_dir / "signal_data.csv"))
+    print(f"F = {result.frequency:.1f} Hz | SNR = {result.stats['snr_db']:.2f} dB | Pik = {result.stats['dominant_freq_hz']:.1f} Hz")
+
+
+if __name__ == "__main__":
+    run_task()`,
+  analyzer: `import numpy as np
+from scipy import signal as sp_signal
+
+
+def generate_signal_and_noise(frequency: float = 50.0, noise_amp: float = 0.3, fs: float = 1000.0, seed: int = 42):
+    t = np.linspace(0.0, 1.0, int(fs) + 1)
+    rng = np.random.default_rng(seed)
+    clean_signal = np.sin(2.0 * np.pi * frequency * t)
+    noise = noise_amp * rng.standard_normal(t.shape)
+    noisy_signal = clean_signal + noise
+    snr_db = 10.0 * np.log10(np.mean(clean_signal ** 2) / np.mean(noise ** 2))
+    freqs, psd = sp_signal.welch(noisy_signal, fs=fs, window="hann", nperseg=256)
+    psd_db = 10.0 * np.log10(np.maximum(psd, 1e-14))
+    return t, clean_signal, noise, noisy_signal, snr_db, freqs, psd_db`
+};
+
+const state = {
+  fs: 1000,
+  duration: 1.0,
+  seed: 42,
+  uploadedClean: null,
+  uploadedName: null,
+  t: [],
+  clean: [],
+  noise: [],
+  uniformNoise: [],
+  noisy: [],
+  fftFreqs: [],
+  cleanSpecDb: [],
+  noisySpecDb: [],
+  psdFreqs: [],
+  noisyPsdDb: [],
+  autocorrLags: [],
+  noiseCorr: [],
+  noisyCorr: [],
+  specTimes: [],
+  specFreqs: [],
+  specMatrix: [],
+  stats: {},
+  currentCodeTab: 'main'
+};
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function() {
+    a |= 0;
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function nextPow2(v) {
+  let p = 1;
+  while (p < v) p <<= 1;
+  return p;
+}
+
+function fftRadix2(re, im) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) {
+      [re[i], re[j]] = [re[j], re[i]];
+      [im[i], im[j]] = [im[j], im[i]];
+    }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = (-2 * Math.PI) / len;
+    const wlenRe = Math.cos(ang);
+    const wlenIm = Math.sin(ang);
+    for (let i = 0; i < n; i += len) {
+      let wRe = 1;
+      let wIm = 0;
+      const half = len >> 1;
+      for (let j = 0; j < half; j++) {
+        const uRe = re[i + j];
+        const uIm = im[i + j];
+        const vRe = re[i + j + half] * wRe - im[i + j + half] * wIm;
+        const vIm = re[i + j + half] * wIm + im[i + j + half] * wRe;
+        re[i + j] = uRe + vRe;
+        im[i + j] = uIm + vIm;
+        re[i + j + half] = uRe - vRe;
+        im[i + j + half] = uIm - vIm;
+        const nextWRe = wRe * wlenRe - wIm * wlenIm;
+        wIm = wRe * wlenIm + wIm * wlenRe;
+        wRe = nextWRe;
+      }
+    }
+  }
+}
+
+function generateGaussianArray(n, rng) {
+  const out = new Float64Array(n);
+  for (let i = 0; i < n; i += 2) {
+    const u1 = Math.max(rng(), 1e-12);
+    const u2 = rng();
+    const r = Math.sqrt(-2 * Math.log(u1));
+    const theta = 2 * Math.PI * u2;
+    out[i] = r * Math.cos(theta);
+    if (i + 1 < n) out[i + 1] = r * Math.sin(theta);
+  }
+  return out;
+}
+
+function generateColoredNoise(n, exponent, rng) {
+  const nfft = nextPow2(n);
+  const gauss = generateGaussianArray(nfft, rng);
+  const re = new Float64Array(nfft);
+  const im = new Float64Array(nfft);
+  for (let i = 0; i < nfft; i++) re[i] = gauss[i];
+  fftRadix2(re, im);
+  for (let k = 1; k < nfft; k++) {
+    const fk = k <= nfft / 2 ? k : nfft - k;
+    const scale = Math.pow(fk, -exponent / 2);
+    re[k] *= scale;
+    im[k] *= scale;
+  }
+  re[0] = 0;
+  im[0] = 0;
+  for (let i = 0; i < nfft; i++) im[i] = -im[i];
+  fftRadix2(re, im);
+  const out = new Float64Array(n);
+  for (let i = 0; i < n; i++) out[i] = re[i] / nfft;
+  const s = calcStats(out).std || 1;
+  for (let i = 0; i < n; i++) out[i] /= s;
+  return out;
+}
+
+function calcStats(arr) {
+  const n = arr.length;
+  let sum = 0;
+  let sumSq = 0;
+  let min = Infinity;
+  let max = -Infinity;
+  for (let i = 0; i < n; i++) {
+    const v = arr[i];
+    sum += v;
+    sumSq += v * v;
+    if (v < min) min = v;
+    if (v > max) max = v;
+  }
+  const mean = sum / n;
+  let varSum = 0;
+  for (let i = 0; i < n; i++) {
+    const d = arr[i] - mean;
+    varSum += d * d;
+  }
+  const variance = varSum / n;
+  const std = Math.sqrt(variance);
+  const rms = Math.sqrt(sumSq / n);
+  return { mean, variance, std, rms, ptp: max - min, min, max };
+}
+
+function computeSpectrum(x, fs) {
+  const n = x.length;
+  const nfft = nextPow2(Math.max(n, 1024));
+  const re = new Float64Array(nfft);
+  const im = new Float64Array(nfft);
+  let winSum = 0;
+  for (let i = 0; i < n; i++) {
+    const w = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (n - 1)));
+    re[i] = x[i] * w;
+    winSum += w;
+  }
+  fftRadix2(re, im);
+  const half = nfft >> 1;
+  const freqs = new Float64Array(half + 1);
+  const db = new Float64Array(half + 1);
+  const norm = winSum / 2 || 1;
+  for (let k = 0; k <= half; k++) {
+    freqs[k] = (k * fs) / nfft;
+    const mag = Math.hypot(re[k], im[k]) / norm;
+    db[k] = 20 * Math.log10(Math.max(mag, 1e-12));
+  }
+  return { freqs, db };
+}
+
+function computeWelchPsd(x, fs) {
+  const segLen = Math.min(256, nextPow2(Math.floor(x.length / 4)) || 128);
+  const nfft = nextPow2(segLen);
+  const step = Math.max(1, segLen >> 1);
+  const half = nfft >> 1;
+  const accum = new Float64Array(half + 1);
+  let winPower = 0;
+  const win = new Float64Array(segLen);
+  for (let i = 0; i < segLen; i++) {
+    win[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (segLen - 1)));
+    winPower += win[i] * win[i];
+  }
+  let count = 0;
+  for (let start = 0; start + segLen <= x.length; start += step) {
+    const re = new Float64Array(nfft);
+    const im = new Float64Array(nfft);
+    for (let i = 0; i < segLen; i++) re[i] = x[start + i] * win[i];
+    fftRadix2(re, im);
+    for (let k = 0; k <= half; k++) {
+      const p = (re[k] * re[k] + im[k] * im[k]) / (fs * winPower);
+      accum[k] += k === 0 || k === half ? p : 2 * p;
+    }
+    count++;
+  }
+  const freqs = new Float64Array(half + 1);
+  const db = new Float64Array(half + 1);
+  for (let k = 0; k <= half; k++) {
+    freqs[k] = (k * fs) / nfft;
+    db[k] = 10 * Math.log10(Math.max(accum[k] / Math.max(count, 1), 1e-14));
+  }
+  return { freqs, db };
+}
+
+function computeSpectrogram(x, fs) {
+  const segLen = Math.min(128, Math.max(64, nextPow2(Math.floor(x.length / 12))));
+  const nfft = segLen;
+  const step = Math.max(8, segLen >> 2);
+  const half = nfft >> 1;
+  const win = new Float64Array(segLen);
+  let winSum = 0;
+  for (let i = 0; i < segLen; i++) {
+    win[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (segLen - 1)));
+    winSum += win[i];
+  }
+  const times = [];
+  const matrix = [];
+  for (let start = 0; start + segLen <= x.length; start += step) {
+    const re = new Float64Array(nfft);
+    const im = new Float64Array(nfft);
+    for (let i = 0; i < segLen; i++) re[i] = x[start + i] * win[i];
+    fftRadix2(re, im);
+    const col = new Float64Array(half + 1);
+    for (let k = 0; k <= half; k++) {
+      const mag = Math.hypot(re[k], im[k]) / (winSum / 2 || 1);
+      col[k] = 20 * Math.log10(Math.max(mag, 1e-12));
+    }
+    times.push((start + segLen / 2) / fs);
+    matrix.push(col);
+  }
+  const freqs = new Float64Array(half + 1);
+  for (let k = 0; k <= half; k++) freqs[k] = (k * fs) / nfft;
+  return { times, freqs, matrix };
+}
+
+function computeAutocorr(x, maxLag) {
+  const n = x.length;
+  const mean = calcStats(x).mean;
+  const centered = new Float64Array(n);
+  for (let i = 0; i < n; i++) centered[i] = x[i] - mean;
+  let zeroLag = 0;
+  for (let i = 0; i < n; i++) zeroLag += centered[i] * centered[i];
+  zeroLag = zeroLag || 1;
+  const lags = [];
+  const vals = [];
+  for (let lag = -maxLag; lag <= maxLag; lag++) {
+    let s = 0;
+    const absLag = Math.abs(lag);
+    for (let i = 0; i < n - absLag; i++) {
+      s += centered[i] * centered[i + absLag];
+    }
+    lags.push(lag);
+    vals.push(s / zeroLag);
+  }
+  return { lags, vals };
+}
+
+function updateSimulation() {
+  const tStart = performance.now();
+  const freq = parseFloat(document.getElementById('freqSlider').value);
+  const noiseAmp = parseFloat(document.getElementById('noiseAmpSlider').value);
+  const noiseType = document.getElementById('noiseTypeSelect').value;
+  const waveform = document.getElementById('waveformSelect').value;
+
+  document.getElementById('freqLabel').textContent = freq + ' Hz';
+  document.getElementById('noiseAmpLabel').textContent = noiseAmp.toFixed(2);
+
+  let n, fs, t, clean;
+  if (state.uploadedClean) {
+    clean = state.uploadedClean;
+    n = clean.length;
+    fs = state.fs;
+    t = new Float64Array(n);
+    for (let i = 0; i < n; i++) t[i] = i / fs;
+  } else {
+    fs = 1000;
+    state.fs = fs;
+    n = 1001;
+    t = new Float64Array(n);
+    clean = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      const tv = i / fs;
+      t[i] = tv;
+      const ph = 2 * Math.PI * freq * tv;
+      if (waveform === 'sine') clean[i] = Math.sin(ph);
+      else if (waveform === 'cosine') clean[i] = Math.cos(ph);
+      else if (waveform === 'square') clean[i] = Math.sin(ph) >= 0 ? 1 : -1;
+      else if (waveform === 'sawtooth') clean[i] = 2 * ((tv * freq) - Math.floor(0.5 + tv * freq));
+      else clean[i] = 0.7 * Math.sin(ph) + 0.3 * Math.sin(2 * Math.PI * freq * 2.5 * tv);
+    }
+  }
+
+  const rng = mulberry32(state.seed);
+  const gaussRaw = generateGaussianArray(n, rng);
+  const uniformRaw = new Float64Array(n);
+  for (let i = 0; i < n; i++) uniformRaw[i] = rng() - 0.5;
+  const uStd = calcStats(uniformRaw).std || 1;
+  for (let i = 0; i < n; i++) uniformRaw[i] = (uniformRaw[i] / uStd) * noiseAmp;
+
+  let baseNoise;
+  if (noiseType === 'white') {
+    baseNoise = gaussRaw;
+  } else if (noiseType === 'uniform') {
+    baseNoise = new Float64Array(n);
+    for (let i = 0; i < n; i++) baseNoise[i] = uniformRaw[i] / (noiseAmp || 1);
+  } else if (noiseType === 'pink') {
+    baseNoise = generateColoredNoise(n, 1.0, rng);
+  } else if (noiseType === 'brown') {
+    baseNoise = generateColoredNoise(n, 2.0, rng);
+  } else {
+    baseNoise = new Float64Array(n);
+    for (let i = 0; i < n; i++) baseNoise[i] = 0.15 * gaussRaw[i];
+    const impCount = Math.max(4, Math.floor(0.025 * n));
+    for (let k = 0; k < impCount; k++) {
+      const idx = Math.floor(rng() * n);
+      const sign = rng() > 0.5 ? 1 : -1;
+      baseNoise[idx] += sign * (2.5 + 2.0 * rng());
+    }
+  }
+
+  const noise = new Float64Array(n);
+  const noisy = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    noise[i] = noiseAmp * baseNoise[i];
+    noisy[i] = clean[i] + noise[i];
+  }
+
+  const cleanStats = calcStats(clean);
+  const noiseStats = calcStats(noise);
+  const noisyStats = calcStats(noisy);
+
+  const sigPower = cleanStats.rms * cleanStats.rms;
+  const noiPower = noiseStats.rms * noiseStats.rms;
+  const snrDb = noiPower > 1e-15 ? 10 * Math.log10(sigPower / noiPower) : 99.9;
+
+  const cleanSpec = computeSpectrum(clean, fs);
+  const noisySpec = computeSpectrum(noisy, fs);
+  const psd = computeWelchPsd(noisy, fs);
+  const spec = computeSpectrogram(noisy, fs);
+  const maxLag = Math.min(150, Math.floor(n / 3));
+  const noiseCorr = computeAutocorr(noise, maxLag);
+  const noisyCorr = computeAutocorr(noisy, maxLag);
+
+  let peakIdx = 0;
+  let peakVal = -Infinity;
+  for (let i = 1; i < noisySpec.db.length; i++) {
+    if (noisySpec.db[i] > peakVal) {
+      peakVal = noisySpec.db[i];
+      peakIdx = i;
+    }
+  }
+
+  state.t = t;
+  state.clean = clean;
+  state.noise = noise;
+  state.uniformNoise = uniformRaw;
+  state.noisy = noisy;
+  state.fftFreqs = noisySpec.freqs;
+  state.cleanSpecDb = cleanSpec.db;
+  state.noisySpecDb = noisySpec.db;
+  state.psdFreqs = psd.freqs;
+  state.noisyPsdDb = psd.db;
+  state.autocorrLags = noiseCorr.lags;
+  state.noiseCorr = noiseCorr.vals;
+  state.noisyCorr = noisyCorr.vals;
+  state.specTimes = spec.times;
+  state.specFreqs = spec.freqs;
+  state.specMatrix = spec.matrix;
+  state.stats = {
+    clean: cleanStats,
+    noise: noiseStats,
+    noisy: noisyStats,
+    snrDb,
+    peakFreq: noisySpec.freqs[peakIdx],
+    peakDb: peakVal
+  };
+
+  const elapsed = Math.max(1, Math.round(performance.now() - tStart));
+  document.getElementById('metricPeakFreq').textContent = state.stats.peakFreq.toFixed(1) + ' Hz';
+  document.getElementById('metricSnr').textContent = snrDb > 90 ? '∞ dB' : snrDb.toFixed(2) + ' dB';
+  document.getElementById('metricNoiseStd').textContent = noiseStats.std.toFixed(4);
+  document.getElementById('metricSpeed').textContent = `${n} • ${elapsed} ms`;
+
+  updateStatsTable();
+  renderAllCanvases();
+}
+
+function getThemeColors() {
+  const s = getComputedStyle(document.body);
+  return {
+    bg: s.getPropertyValue('--plot-bg').trim() || '#fbfdfc',
+    grid: s.getPropertyValue('--plot-grid').trim() || '#e4ebe7',
+    tx: s.getPropertyValue('--tx').trim() || '#111815',
+    muted: s.getPropertyValue('--tx-muted').trim() || '#5a6b63',
+    accent: s.getPropertyValue('--accent').trim() || '#0d9488',
+    secondary: s.getPropertyValue('--secondary').trim() || '#ea580c',
+    violet: s.getPropertyValue('--violet').trim() || '#0284c7',
+    emerald: s.getPropertyValue('--emerald').trim() || '#10b981'
+  };
+}
+
+function setupCanvas(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(300, Math.round(rect.width || canvas.clientWidth || 500));
+  const h = Math.max(180, Math.round(rect.height || canvas.clientHeight || 220));
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+function drawLinePlot(canvasId, xData, seriesList, xMin, xMax, yRangeFixed, hoverPos) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return null;
+  const { ctx, w, h } = setupCanvas(canvas);
+  const theme = getThemeColors();
+  const pad = { l: 46, r: 16, t: 16, b: 28 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+
+  ctx.fillStyle = theme.bg;
+  ctx.fillRect(0, 0, w, h);
+
+  let yMin = Infinity, yMax = -Infinity;
+  if (yRangeFixed) {
+    yMin = yRangeFixed[0];
+    yMax = yRangeFixed[1];
+  } else {
+    for (const s of seriesList) {
+      for (let i = 0; i < xData.length; i++) {
+        if (xData[i] < xMin || xData[i] > xMax) continue;
+        const v = s.y[i];
+        if (v < yMin) yMin = v;
+        if (v > yMax) yMax = v;
+      }
+    }
+    if (!isFinite(yMin) || yMin === yMax) { yMin = -1; yMax = 1; }
+    const margin = (yMax - yMin) * 0.12 || 0.2;
+    yMin -= margin;
+    yMax += margin;
+  }
+
+  ctx.strokeStyle = theme.grid;
+  ctx.lineWidth = 1;
+  ctx.font = '11px IBM Plex Mono, monospace';
+  ctx.fillStyle = theme.muted;
+
+  for (let i = 0; i <= 4; i++) {
+    const gy = pad.t + (ph * i) / 4;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, gy);
+    ctx.lineTo(pad.l + pw, gy);
+    ctx.stroke();
+    const val = yMax - ((yMax - yMin) * i) / 4;
+    ctx.textAlign = 'right';
+    ctx.fillText(val.toFixed(1), pad.l - 6, gy + 4);
+  }
+  for (let i = 0; i <= 5; i++) {
+    const gx = pad.l + (pw * i) / 5;
+    ctx.beginPath();
+    ctx.moveTo(gx, pad.t);
+    ctx.lineTo(gx, pad.t + ph);
+    ctx.stroke();
+    const val = xMin + ((xMax - xMin) * i) / 5;
+    ctx.textAlign = 'center';
+    ctx.fillText(val >= 10 ? val.toFixed(0) : val.toFixed(2), gx, pad.t + ph + 16);
+  }
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(pad.l, pad.t, pw, ph);
+  ctx.clip();
+
+  for (const s of seriesList) {
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.width || 1.6;
+    ctx.globalAlpha = s.alpha || 1;
+    ctx.beginPath();
+    let started = false;
+    const step = Math.max(1, Math.floor(xData.length / 1800));
+    for (let i = 0; i < xData.length; i += step) {
+      const xv = xData[i];
+      if (xv < xMin || xv > xMax) continue;
+      const px = pad.l + ((xv - xMin) / (xMax - xMin || 1)) * pw;
+      const py = pad.t + ((yMax - s.y[i]) / (yMax - yMin || 1)) * ph;
+      if (!started) { ctx.moveTo(px, py); started = true; }
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+  ctx.globalAlpha = 1;
+
+  if (hoverPos && hoverPos.x >= pad.l && hoverPos.x <= pad.l + pw) {
+    const targetX = xMin + ((hoverPos.x - pad.l) / pw) * (xMax - xMin);
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < xData.length; i++) {
+      const d = Math.abs(xData[i] - targetX);
+      if (d < bestDist) { bestDist = d; bestIdx = i; }
+    }
+    const px = pad.l + ((xData[bestIdx] - xMin) / (xMax - xMin || 1)) * pw;
+    const primaryY = seriesList[0].y[bestIdx];
+    const py = pad.t + ((yMax - primaryY) / (yMax - yMin || 1)) * ph;
+
+    ctx.strokeStyle = '#ef4444';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(px, pad.t);
+    ctx.lineTo(px, pad.t + ph);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath();
+    ctx.arc(px, py, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    return { x: xData[bestIdx], y: primaryY };
+  }
+  return null;
+}
+
+function drawHistogram() {
+  const canvas = document.getElementById('canvasHist');
+  if (!canvas) return;
+  const { ctx, w, h } = setupCanvas(canvas);
+  const theme = getThemeColors();
+  const pad = { l: 44, r: 16, t: 18, b: 30 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+  ctx.fillStyle = theme.bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const bins = 32;
+  const nStats = state.stats.noise;
+  const spread = Math.max(0.25, nStats.std * 3.6);
+  const xMin = nStats.mean - spread;
+  const xMax = nStats.mean + spread;
+  const binW = (xMax - xMin) / bins;
+
+  const countsNoise = new Array(bins).fill(0);
+  const countsUni = new Array(bins).fill(0);
+  for (let i = 0; i < state.noise.length; i++) {
+    const bi = Math.floor((state.noise[i] - xMin) / binW);
+    if (bi >= 0 && bi < bins) countsNoise[bi]++;
+    const bu = Math.floor((state.uniformNoise[i] - xMin) / binW);
+    if (bu >= 0 && bu < bins) countsUni[bu]++;
+  }
+  const densNoise = countsNoise.map(c => c / (state.noise.length * binW));
+  const densUni = countsUni.map(c => c / (state.uniformNoise.length * binW));
+  const maxD = Math.max(...densNoise, ...densUni, 0.5) * 1.15;
+
+  ctx.strokeStyle = theme.grid;
+  for (let i = 0; i <= 4; i++) {
+    const gy = pad.t + (ph * i) / 4;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, gy);
+    ctx.lineTo(pad.l + pw, gy);
+    ctx.stroke();
+  }
+
+  const barPxW = pw / bins;
+  for (let i = 0; i < bins; i++) {
+    const x = pad.l + i * barPxW;
+    const hUni = (densUni[i] / maxD) * ph;
+    ctx.fillStyle = 'rgba(234, 88, 12, 0.35)';
+    ctx.fillRect(x + 1, pad.t + ph - hUni, barPxW - 2, hUni);
+
+    const hNoi = (densNoise[i] / maxD) * ph;
+    ctx.fillStyle = 'rgba(13, 148, 136, 0.72)';
+    ctx.fillRect(x + 2, pad.t + ph - hNoi, barPxW - 4, hNoi);
+  }
+
+  const sigma = Math.max(nStats.std, 1e-4);
+  ctx.strokeStyle = '#ef4444';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i <= 120; i++) {
+    const xv = xMin + ((xMax - xMin) * i) / 120;
+    const pdf = (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((xv - nStats.mean) / sigma, 2));
+    const px = pad.l + (i / 120) * pw;
+    const py = pad.t + ph - (pdf / maxD) * ph;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  ctx.font = '11px Plus Jakarta Sans, sans-serif';
+  ctx.fillStyle = theme.accent;
+  ctx.fillText('■ Shovqin', pad.l + 8, pad.t + 12);
+  ctx.fillStyle = theme.secondary;
+  ctx.fillText('■ rand (Tekis)', pad.l + 78, pad.t + 12);
+  ctx.fillStyle = '#ef4444';
+  ctx.fillText('— Gauss PDF', pad.l + 168, pad.t + 12);
+}
+
+function plasmaColor(t) {
+  const c = Math.max(0, Math.min(1, t));
+  const r = Math.round(13 + 240 * Math.pow(c, 0.9));
+  const g = Math.round(25 + 195 * Math.pow(c, 1.45));
+  const b = Math.round(65 + 150 * Math.sin(c * Math.PI * 0.75) - 60 * c);
+  return `rgb(${r},${g},${b})`;
+}
+
+function drawSpectrogram() {
+  const canvas = document.getElementById('canvasSpectrogram');
+  if (!canvas || !state.specMatrix.length) return;
+  const { ctx, w, h } = setupCanvas(canvas);
+  const theme = getThemeColors();
+  const pad = { l: 50, r: 20, t: 16, b: 30 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+
+  ctx.fillStyle = theme.bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const cols = state.specMatrix.length;
+  const freqLimit = Math.min(state.fs / 2, Math.max(200, parseFloat(document.getElementById('freqSlider').value) * 3.5));
+  let maxK = state.specFreqs.length - 1;
+  while (maxK > 1 && state.specFreqs[maxK] > freqLimit) maxK--;
+
+  const minDb = -65;
+  const maxDb = 0;
+  const cellW = pw / cols;
+  const cellH = ph / (maxK + 1);
+
+  for (let c = 0; c < cols; c++) {
+    const col = state.specMatrix[c];
+    for (let k = 0; k <= maxK; k++) {
+      const norm = (col[k] - minDb) / (maxDb - minDb);
+      ctx.fillStyle = plasmaColor(norm);
+      const x = pad.l + c * cellW;
+      const y = pad.t + ph - (k + 1) * cellH;
+      ctx.fillRect(x, y, Math.ceil(cellW), Math.ceil(cellH));
+    }
+  }
+
+  ctx.fillStyle = theme.muted;
+  ctx.font = '11px IBM Plex Mono, monospace';
+  ctx.textAlign = 'right';
+  for (let i = 0; i <= 4; i++) {
+    const f = (freqLimit * i) / 4;
+    const y = pad.t + ph - (ph * i) / 4;
+    ctx.fillText(f.toFixed(0) + 'Hz', pad.l - 6, y + 4);
+  }
+  ctx.textAlign = 'center';
+  for (let i = 0; i <= 4; i++) {
+    const tv = (state.t[state.t.length - 1] * i) / 4;
+    const x = pad.l + (pw * i) / 4;
+    ctx.fillText(tv.toFixed(2) + 's', x, pad.t + ph + 16);
+  }
+}
+
+function renderAllCanvases() {
+  const theme = getThemeColors();
+  const zoom = parseFloat(document.getElementById('zoomSelect').value);
+  const tMax = (state.t[state.t.length - 1] || 1) * zoom;
+
+  drawLinePlot('canvasClean', state.t, [{ y: state.clean, color: theme.accent, width: 1.8 }], 0, tMax, null, null);
+  drawLinePlot('canvasNoise', state.t, [{ y: state.noise, color: theme.secondary, width: 1.25 }], 0, tMax, null, null);
+  drawLinePlot(
+    'canvasNoisy',
+    state.t,
+    [
+      { y: state.noisy, color: theme.violet, width: 1.5 },
+      { y: state.clean, color: theme.accent, width: 1.0, alpha: 0.38 }
+    ],
+    0,
+    tMax,
+    null,
+    null
+  );
+  drawLinePlot(
+    'canvasSpectrum',
+    state.fftFreqs,
+    [
+      { y: state.noisySpecDb, color: theme.emerald, width: 1.35 },
+      { y: state.cleanSpecDb, color: theme.accent, width: 1.0, alpha: 0.4 }
+    ],
+    0,
+    state.fs / 2,
+    [-75, 5],
+    null
+  );
+
+  drawHistogram();
+  drawLinePlot(
+    'canvasCorr',
+    state.autocorrLags,
+    [
+      { y: state.noisyCorr, color: theme.violet, width: 1.35 },
+      { y: state.noiseCorr, color: theme.emerald, width: 1.45, alpha: 0.85 }
+    ],
+    state.autocorrLags[0],
+    state.autocorrLags[state.autocorrLags.length - 1],
+    [-1.05, 1.05],
+    null
+  );
+  drawSpectrogram();
+}
+
+function bindHoverInspector(canvasId, readoutId, getArgsFn, formatFn) {
+  const canvas = document.getElementById(canvasId);
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const pos = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    const args = getArgsFn();
+    const hit = drawLinePlot(canvasId, args.x, args.series, args.xMin, args.xMax, args.yRange, pos);
+    if (hit) document.getElementById(readoutId).textContent = formatFn(hit);
+  });
+  canvas.addEventListener('mouseleave', () => {
+    document.getElementById(readoutId).textContent = 'Kursorni suring';
+    renderAllCanvases();
+  });
+}
+
+function updateStatsTable() {
+  const rows = [
+    { name: 'Asl signal', data: state.stats.clean },
+    { name: 'Shovqin', data: state.stats.noise },
+    { name: 'Shovqinli signal', data: state.stats.noisy }
+  ];
+  document.getElementById('statsTableBody').innerHTML = rows
+    .map(
+      r => `<tr>
+      <td><strong>${r.name}</strong></td>
+      <td class="mono">${r.data.mean.toFixed(5)}</td>
+      <td class="mono">${r.data.variance.toFixed(5)}</td>
+      <td class="mono">${r.data.std.toFixed(5)}</td>
+      <td class="mono">${r.data.rms.toFixed(5)}</td>
+      <td class="mono">${r.data.ptp.toFixed(4)}</td>
+    </tr>`
+    )
+    .join('');
+}
+
+function populateVariants() {
+  const sel = document.getElementById('variantSelect');
+  const grid = document.getElementById('variantsGrid');
+  for (let i = 1; i <= 20; i++) {
+    const opt = document.createElement('option');
+    opt.value = String(i);
+    opt.textContent = `Variant #${i} (F = ${VARIANTS[i]} Hz)`;
+    sel.appendChild(opt);
+
+    const chip = document.createElement('button');
+    chip.className = 'var-tile';
+    chip.id = `varChip_${i}`;
+    chip.innerHTML = `Var #${i}<span>F = ${VARIANTS[i]} Hz</span>`;
+    chip.onclick = () => {
+      applyVariant(String(i));
+      switchTab('tabLab', document.querySelector('.tab-btn'));
+    };
+    grid.appendChild(chip);
+  }
+}
+
+function applyVariant(val) {
+  document.getElementById('variantSelect').value = val;
+  document.querySelectorAll('.var-tile').forEach(c => c.classList.remove('active'));
+  if (val === 'custom') {
+    document.getElementById('variantBadge').textContent = 'Asosiy';
+    document.getElementById('freqSlider').value = 50;
+  } else {
+    const id = parseInt(val, 10);
+    document.getElementById('variantBadge').textContent = `#${id} (${VARIANTS[id]} Hz)`;
+    document.getElementById('freqSlider').value = VARIANTS[id];
+    const chip = document.getElementById(`varChip_${id}`);
+    if (chip) chip.classList.add('active');
+  }
+  clearUploadedSignal(true);
+  updateSimulation();
+}
+
+function onFreqChange(val) {
+  document.getElementById('variantSelect').value = 'custom';
+  document.getElementById('variantBadge').textContent = `${val} Hz`;
+  document.querySelectorAll('.var-tile').forEach(c => c.classList.remove('active'));
+  updateSimulation();
+}
+
+function loadPreset(freq, waveform, noiseType, noiseAmp, btn) {
+  document.querySelectorAll('.preset-row .btn').forEach(b => b.classList.remove('btn-active'));
+  if (btn) btn.classList.add('btn-active');
+  clearUploadedSignal(true);
+  document.getElementById('freqSlider').value = freq;
+  document.getElementById('waveformSelect').value = waveform;
+  document.getElementById('noiseTypeSelect').value = noiseType;
+  document.getElementById('noiseAmpSlider').value = noiseAmp;
+  document.getElementById('variantBadge').textContent = `${freq} Hz`;
+  updateSimulation();
+}
+
+function regenerateNoise() {
+  state.seed = Math.floor(Math.random() * 100000) + 1;
+  updateSimulation();
+}
+
+function clearUploadedSignal(silent) {
+  state.uploadedClean = null;
+  state.uploadedName = null;
+  document.getElementById('uploadedBanner').classList.remove('visible');
+  document.getElementById('waveformField').style.display = 'block';
+  document.getElementById('freqField').style.display = 'block';
+  if (!silent) updateSimulation();
+}
+
+document.getElementById('signalFileInput').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const ext = file.name.split('.').pop().toLowerCase();
+  try {
+    if (ext === 'csv' || ext === 'txt') {
+      const text = await file.text();
+      const values = [];
+      for (const line of text.split(/\r?\n/)) {
+        const trimmed = line.trim();
+        if (!trimmed || /[a-zA-Z]/.test(trimmed)) continue;
+        const parts = trimmed.split(/[;,\t\s]+/).map(Number).filter(v => !isNaN(v));
+        if (parts.length === 1) values.push(parts[0]);
+        else if (parts.length >= 2) values.push(parts[1]);
+      }
+      if (values.length < 16) throw new Error('Kam namuna');
+      const maxAbs = Math.max(...values.map(Math.abs)) || 1;
+      state.uploadedClean = new Float64Array(values.slice(0, 8192).map(v => v / maxAbs));
+      state.fs = 1000;
+    } else {
+      const buf = await file.arrayBuffer();
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const decoded = await audioCtx.decodeAudioData(buf);
+      const ch = decoded.getChannelData(0);
+      const maxSamples = Math.min(ch.length, Math.floor(decoded.sampleRate * 2));
+      const targetLen = 2048;
+      const step = Math.max(1, Math.floor(maxSamples / targetLen));
+      const resampled = [];
+      for (let i = 0; i < maxSamples && resampled.length < targetLen; i += step) {
+        resampled.push(ch[i]);
+      }
+      const maxAbs = Math.max(...resampled.map(Math.abs)) || 1;
+      state.uploadedClean = new Float64Array(resampled.map(v => v / maxAbs));
+      state.fs = decoded.sampleRate / step;
+      await audioCtx.close();
+    }
+    state.uploadedName = file.name;
+    document.getElementById('uploadedFileName').textContent = file.name;
+    document.getElementById('uploadedBanner').classList.add('visible');
+    document.getElementById('waveformField').style.display = 'none';
+    document.getElementById('freqField').style.display = 'none';
+    document.getElementById('variantBadge').textContent = 'Yuklangan';
+    updateSimulation();
+  } catch (err) {
+    alert('Faylni o\'qishda xatolik: CSV/TXT sonli ustun yoki WAV/MP3 audio fayl yuklang.');
+  }
+  e.target.value = '';
+});
+
+function playAudio(mode) {
+  const srcArr = mode === 'clean' ? state.clean : state.noisy;
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const outRate = Math.max(8000, Math.min(44100, state.fs < 2000 ? 8000 : state.fs));
+  const len = Math.floor(outRate * 1.2);
+  const buffer = audioCtx.createBuffer(1, len, outRate);
+  const data = buffer.getChannelData(0);
+  const pitchShift = state.fs < 2000 && !state.uploadedClean ? 8 : 1;
+  for (let i = 0; i < len; i++) {
+    const idx = Math.floor((i * pitchShift * (srcArr.length / len))) % srcArr.length;
+    data[i] = Math.max(-1, Math.min(1, srcArr[idx] * 0.45));
+  }
+  const source = audioCtx.createBufferSource();
+  source.buffer = buffer;
+  source.connect(audioCtx.destination);
+  source.start();
+}
+
+function downloadCsv() {
+  const lines = ['vaqt_s,asl_signal,shovqin,shovqinli_signal'];
+  for (let i = 0; i < state.t.length; i++) {
+    lines.push(`${state.t[i].toFixed(6)},${state.clean[i].toFixed(6)},${state.noise[i].toFixed(6)},${state.noisy[i].toFixed(6)}`);
+  }
+  triggerDownload(new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' }), '5_amaliy_signal.csv');
+}
+
+function downloadWav() {
+  const sr = Math.max(8000, Math.round(state.fs));
+  const samples = state.noisy;
+  const buffer = new ArrayBuffer(44 + samples.length * 2);
+  const view = new DataView(buffer);
+  const writeStr = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + samples.length * 2, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sr, true);
+  view.setUint32(28, sr * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  view.setUint32(40, samples.length * 2, true);
+  const maxAbs = Math.max(1, ...Array.from(samples, Math.abs));
+  for (let i = 0; i < samples.length; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i] / maxAbs));
+    view.setInt16(44 + i * 2, s * 32767, true);
+  }
+  triggerDownload(new Blob([buffer], { type: 'audio/wav' }), 'shovqinli_signal.wav');
+}
+
+function downloadAllChartsPng() {
+  const c1 = document.getElementById('canvasClean');
+  const c2 = document.getElementById('canvasNoise');
+  const c3 = document.getElementById('canvasNoisy');
+  const c4 = document.getElementById('canvasSpectrum');
+  const out = document.createElement('canvas');
+  out.width = c1.width * 2 + 40;
+  out.height = c1.height * 2 + 80;
+  const ctx = out.getContext('2d');
+  ctx.fillStyle = getThemeColors().bg;
+  ctx.fillRect(0, 0, out.width, out.height);
+  ctx.drawImage(c1, 10, 20);
+  ctx.drawImage(c2, c1.width + 30, 20);
+  ctx.drawImage(c3, 10, c1.height + 50);
+  ctx.drawImage(c4, c1.width + 30, c1.height + 50);
+  out.toBlob(blob => triggerDownload(blob, '5_amaliy_hisobot_grafiklari.png'));
+}
+
+function triggerDownload(blob, filename) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function showCodeTab(key, btn) {
+  state.currentCodeTab = key;
+  document.querySelectorAll('#tabCode .panel-head .btn').forEach(b => b.classList.remove('btn-active'));
+  if (btn) btn.classList.add('btn-active');
+  document.getElementById('pythonCodeBox').textContent = PYTHON_SNIPPETS[key];
+}
+
+function copyCurrentCode() {
+  navigator.clipboard.writeText(PYTHON_SNIPPETS[state.currentCodeTab]);
+}
+
+function downloadCurrentPy() {
+  const name = state.currentCodeTab === 'main' ? 'main.py' : 'signal_analyzer.py';
+  triggerDownload(new Blob([PYTHON_SNIPPETS[state.currentCodeTab]], { type: 'text/x-python' }), name);
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  setTimeout(renderAllCanvases, 30);
+}
+
+function setTheme(theme, btn) {
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (theme === 'light') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', theme);
+  renderAllCanvases();
+}
+
+function toggleFaq(header) {
+  header.parentElement.classList.toggle('active');
+}
+
+window.addEventListener('resize', renderAllCanvases);
+
+window.addEventListener('DOMContentLoaded', () => {
+  populateVariants();
+  showCodeTab('main', document.querySelector('#tabCode .panel-head .btn'));
+  updateSimulation();
+
+  bindHoverInspector(
+    'canvasClean',
+    'readoutClean',
+    () => {
+      const z = parseFloat(document.getElementById('zoomSelect').value);
+      const theme = getThemeColors();
+      return { x: state.t, series: [{ y: state.clean, color: theme.accent }], xMin: 0, xMax: (state.t[state.t.length - 1] || 1) * z, yRange: null };
+    },
+    hit => `t=${hit.x.toFixed(3)}s | A=${hit.y.toFixed(3)}`
+  );
+  bindHoverInspector(
+    'canvasNoise',
+    'readoutNoise',
+    () => {
+      const z = parseFloat(document.getElementById('zoomSelect').value);
+      const theme = getThemeColors();
+      return { x: state.t, series: [{ y: state.noise, color: theme.secondary }], xMin: 0, xMax: (state.t[state.t.length - 1] || 1) * z, yRange: null };
+    },
+    hit => `t=${hit.x.toFixed(3)}s | N=${hit.y.toFixed(3)}`
+  );
+  bindHoverInspector(
+    'canvasNoisy',
+    'readoutNoisy',
+    () => {
+      const z = parseFloat(document.getElementById('zoomSelect').value);
+      const theme = getThemeColors();
+      return { x: state.t, series: [{ y: state.noisy, color: theme.violet }], xMin: 0, xMax: (state.t[state.t.length - 1] || 1) * z, yRange: null };
+    },
+    hit => `t=${hit.x.toFixed(3)}s | S+N=${hit.y.toFixed(3)}`
+  );
+  bindHoverInspector(
+    'canvasSpectrum',
+    'readoutSpectrum',
+    () => {
+      const theme = getThemeColors();
+      return { x: state.fftFreqs, series: [{ y: state.noisySpecDb, color: theme.emerald }], xMin: 0, xMax: state.fs / 2, yRange: [-75, 5] };
+    },
+    hit => `f=${hit.x.toFixed(1)}Hz | ${hit.y.toFixed(1)} dB`
+  );
+});
+</script>
+</body>
+</html>
